@@ -1,6 +1,6 @@
-# Source register
+# Source registe
 
-Inspection date for this session: 2026-12-06. "Inspected" means the text was retrieved and read in this session. It does not mean the laboratory has produced a new theorem from that text.
+Inspection date for the original session: 2026-12-06. Rows S25–S32 were inspected on 2026-12-07. "Inspected" means the text was retrieved and read. It does not mean the laboratory has produced a new theorem from that text.
 
 | ID | Source | Inspected this session | Role |
 |---|---|---|---|
@@ -27,6 +27,14 @@ Inspection date for this session: 2026-12-06. "Inspected" means the text was ret
 | S21 | Dreier, Ordyniak, and Szeider, JCSS 142 (2024) 103520 | Yes, author manuscript | Theorem 19 and Corollary 20. The abstract's Horn and 2-CNF citations are swapped relative to S17 |
 | S22 | Schaefer, STOC 1978, DOI `10.1145/800133.804350` | Theorem 2.1 and (a)–(f). Proof not rechecked | Dichotomy for finite Boolean constraint languages |
 | S23 | Ordyniak, Schidler, and Szeider, backdoor DNFs, JCSS 2024 and IJCAI 2021 | Yes | DNF definition, evaluation `|G| · |F|^{O(1)}`, FPT detection, Theorem 1 |
-| S24 | "Backdoors to satisfaction continued", DOI `10.1016/j.cosrev.2025.100868` | No. Search snippet only, dated 2025-12-12 | Not used as a theorem source |
+| S24 | Gaspers and Szeider, "Backdoors to satisfaction continued", Computer Science Review 60 (2026), article 100868 | Abstract and TU Wien repository metadata only. The article body was not retrieved | Not used as a theorem source. Length recorded there as 7 pages |
+| S25 | Hemaspaandra and Narváez, arXiv:1706.04582, HTML revised 1 November 2018 | Yes | Theorems 3.5 and 3.6, numbered as in that HTML. SOFSEM 2019 pagination not collated |
+| S26 | Li, Fleming, Vinyals, Pitassi, and Ganesh, arXiv:2003.02323v2 and PMC7326553 | Yes | Conflict-only strong UP backdoor; high-probability runtime. LNCS pages not collated |
+| S27 | Beame and Pitassi, FOCS 1996, author PDF | Section 2 read. OCR on the general-resolution simulation is damaged | Tree-like recurrence, time roughly `n^{log S}` |
+| S28 | de Rezende, ECCC TR21-033, and the correction note on her publications page | Yes | Theorem 1.1 as printed, plus the author's later rETH correction of the published items (i) and (ii) |
+| S29 | Carenini and de Rezende, CCC 2025, DOI `10.4230/LIPIcs.CCC.2025.14` | The LIPIcs PDF through the main theorem statement | Tree-like Res(k) automatability under rETH. Later proof sections not re-derived |
+| S30 | Hoffmann, Gomes, and Selman, MPI-I-2005-2-001 | Opening, including the logarithmic-backdoor sentence | Planning-family proofs not re-derived |
+| S31 | Buss, draft `ProofComplexityChapter_June17.pdf` | DPLL and unit-propagation sections | Draft, not a journal edition |
+| S32 | Alekhnovich and Razborov 2008 | No | Consequence used here is de Rezende's Theorem 1.1(iii), which she presents as a simpler proof of their result |
 
 Do not promote a citation from "not opened" to "inspected" without a retrieval record.

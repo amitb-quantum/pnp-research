@@ -18,6 +18,8 @@ DPLL with branching decided both. The failure is of this restricted procedure. W
 
 The same procedure did decide the length-12 implication chain and the contradictory unit pair. A procedure can be useful and still fail a universal claim.
 
+Phase 3B did not revive unit propagation as a route to a polynomial-time algorithm. Formulas whose smallest strong unit-propagation backdoor is logarithmic are decidable in deterministic quasipolynomial time by enumerating those sets. That bound is Szeider's, and it is not a theorem that the promise class is in P. The direction is closed in decision D019.
+
 Phase 3 did not change this falsification. It added a fact that the original note did not use: the unsatisfiable formula is already a 2-CNF, and the existing 2-SAT solver returns UNSAT. Propagation's UNKNOWN answer does not resist that solver. The eight signed 3-clauses are a separate control. They are not Horn and not 2-CNF, propagation does nothing, and a supplied strong 2-CNF-backdoor of size 1 decides them. That control is elementary. It is not a new tractable family.
 
 ## H005, falsified

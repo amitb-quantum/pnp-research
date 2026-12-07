@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Reviewed the logarithmic strong unit-propagation promise problem against Hemaspaandra and Narváez, the restarts paper, Beame and Pitassi, de Rezende, and Carenini and de Rezende.
+- Recorded a quasipolynomial decision procedure by substitution into Szeider's bound, polynomial certificates for both answers on the promise class, and a polynomial tree-like refutation for the unsatisfiable side.
+- Classified the polynomial-time question as not resolved by the available literature, and closed the SAT-backdoor direction. The 2026 Gaspers–Szeider survey body was not obtained. Phase 4 was not started.
+
 ## 0.3.0
 
 - Reviewed strong and weak backdoors, deletion backdoors, heterogeneous classes, backdoor depth, and backdoor DNFs against the papers that could be retrieved.
