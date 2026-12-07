@@ -14,8 +14,14 @@ Nothing in this ledger is a claim that P = NP or that P ≠ NP.
 | C006 | There is an algebraic oracle relative to which P = NP | ESTABLISHED | Aaronson's survey, citing Aaronson–Wigderson. The 2008 paper was not opened |
 | C007 | 2-SAT is decidable in polynomial time by the implication-graph algorithm | ESTABLISHED as a theorem of Aspvall, Plass, and Tarjan; the paper was not opened. RESTRICTED to 2-CNF. The implementation is tested against exhaustive search on a finite sample and is not itself the proof | Tests in `tests/unit/test_solvers.py` |
 | C008 | Horn-SAT is decidable by forward chaining | ESTABLISHED classical fact; RESTRICTED to Horn formulas. Finite-sample agreement with exhaustive search is a test, not the proof | Tests in `tests/unit/test_solvers.py` |
-| C009 | Unit propagation plus pure-literal elimination decides every CNF | Not yet run. See H002. Do not fill this row in advance | `hypotheses/under_review/H002.yaml` |
+| C009 | Unit propagation plus pure-literal elimination decides every CNF | FALSIFIED | `results/raw/H002.json`. Two explicit formulas. Not a SAT lower bound |
+| C012 | Forward chaining without the Horn restriction decides every CNF | FALSIFIED | E005 boundary. Spurious UNSAT on `(x ∨ y) ∧ (¬x)`, which is satisfiable |
+| C013 | The eight preregistered 8-variable random 3-CNFs have primal treewidth at most 2 | FALSIFIED | E004 widths 6 or 7. Finite claim only |
+| C014 | On the E001 sample, one witness check inspects fewer literals than a full 2^n enumeration | EMPIRICAL, and only partly: satisfiable runs exited early, so the search count is not 2^n | `results/raw/E001.json` |
+| C015 | On the E002 sample, exhaustive search, DPLL, MiniSat 2.2, Glucose 3, and Z3 agreed | EMPIRICAL | Small instances only. PHP UNSAT was also exhaustively enumerated. Solver UNSAT answers remain cross-checks |
+| C016 | Full-rank 10-by-10 GF(2) system, seed 0, was solved by elimination in 340 bit operations; enumeration examined 1024 assignments | EMPIRICAL and RESTRICTED to linear equations | `results/raw/E006.json`. Not a statement about SAT |
 | C010 | P = NP | UNRESOLVED | No algorithm and no proof |
 | C011 | P ≠ NP | UNRESOLVED | No proof |
+| C017 | An empty clause evaluates to false, and the units `(x)` and `(¬x)` are not jointly true | FORMALLY VERIFIED | `PNPFormal.empty_clause_unsat` and `PNPFormal.contradictory_units_unsat`. Axiom `propext` only. Not a statement about P or NP |
 
-Empirical rows from the initial campaign are added only after the raw JSON files exist. They will not be promoted above EMPIRICAL or RESTRICTED.
+Empirical rows stay empirical. C017 is not evidence about complexity classes.

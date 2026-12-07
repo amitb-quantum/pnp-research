@@ -1,0 +1,2 @@
+'PNPFormal.empty_clause_unsat' depends on axioms: [propext]
+'PNPFormal.contradictory_units_unsat' depends on axioms: [propext]

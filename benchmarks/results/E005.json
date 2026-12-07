@@ -1,0 +1,248 @@
+{
+  "boundary": {
+    "exhaustive_on_non_horn": {
+      "assignments_examined": 3,
+      "backend": "exhaustive",
+      "detail": "",
+      "encoding_size": 5,
+      "operations": 3,
+      "outcome": "SAT",
+      "seconds": 5e-06,
+      "unsat_evidence": "none",
+      "verification_steps": 3,
+      "witness_verified": true
+    },
+    "horn_guard_on_non_horn": {
+      "assignments_examined": 0,
+      "backend": "horn-forward-chaining",
+      "detail": "not a Horn formula: a clause has two or more positive literals",
+      "encoding_size": 5,
+      "operations": 0,
+      "outcome": "ERROR",
+      "seconds": 1e-06,
+      "unsat_evidence": "none",
+      "verification_steps": null,
+      "witness_verified": null
+    },
+    "two_sat_on_ternary_clause": {
+      "assignments_examined": 0,
+      "backend": "two-sat-scc",
+      "detail": "not a 2-CNF: a clause has more than two literals",
+      "encoding_size": 4,
+      "operations": 0,
+      "outcome": "ERROR",
+      "seconds": 2e-06,
+      "unsat_evidence": "none",
+      "verification_steps": null,
+      "witness_verified": null
+    },
+    "unguarded_chaining_on_non_horn": {
+      "assignments_examined": 1,
+      "backend": "horn-forward-chaining",
+      "detail": "every literal of a negative clause was falsified",
+      "encoding_size": 5,
+      "operations": 2,
+      "outcome": "UNSAT",
+      "seconds": 1e-06,
+      "unsat_evidence": "horn-negative-clause",
+      "verification_steps": null,
+      "witness_verified": null
+    }
+  },
+  "experiment_id": "E005",
+  "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+  "horn": {
+    "agreement": [
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 0,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 1,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 2,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 3,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "SAT",
+        "restricted": "SAT",
+        "seed": 4,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 5,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 6,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 7,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 8,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 9,
+        "witness_ok": true
+      }
+    ],
+    "all_agree": true
+  },
+  "non_claims": [
+    "Finite runtimes are not asymptotic bounds.",
+    "Solver-reported UNSAT is a cross-check unless unsat_evidence names an exhaustive or structural check.",
+    "No statement in this file asserts P = NP or P \u2260 NP."
+  ],
+  "peak_rss_mb_at_record": 65.328,
+  "preregistration_sha256": "f2e703b12767a64784a3dee2f34492aa58972a42c8bc69784c9fa0beeb20d214",
+  "records": [],
+  "resource_limits": {
+    "gpu_note": "An NVIDIA GeForce RTX 5090 is visible from WSL through nvidia-smi. The initial campaign does not launch a GPU workload.\n",
+    "gpu_workloads": false,
+    "max_campaign_seconds": 900,
+    "max_memory_mb_per_process": 4096,
+    "max_seconds_per_solver": 60,
+    "max_worker_processes": 4,
+    "paid_api_calls": false,
+    "workers_used_by_initial_campaign": 1
+  },
+  "scaling": [
+    {
+      "horn_outcome": "UNSAT",
+      "horn_seconds": 2.6e-05,
+      "two_sat_outcome": "UNSAT",
+      "two_sat_seconds": 4.4e-05,
+      "variables": 20
+    },
+    {
+      "horn_outcome": "UNSAT",
+      "horn_seconds": 4.4e-05,
+      "two_sat_outcome": "UNSAT",
+      "two_sat_seconds": 5.2e-05,
+      "variables": 40
+    },
+    {
+      "horn_outcome": "UNSAT",
+      "horn_seconds": 8.5e-05,
+      "two_sat_outcome": "UNSAT",
+      "two_sat_seconds": 0.000118,
+      "variables": 80
+    }
+  ],
+  "scaling_note": "Observed times on these sizes are not a polynomial-time proof.",
+  "timestamp_utc": "2026-12-07T05:47:50.701576+00:00",
+  "two_sat": {
+    "agreement": [
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 0,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 1,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 2,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 3,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 4,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 5,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 6,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 7,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "SAT",
+        "restricted": "SAT",
+        "seed": 8,
+        "witness_ok": true
+      },
+      {
+        "agree": true,
+        "exhaustive": "UNSAT",
+        "restricted": "UNSAT",
+        "seed": 9,
+        "witness_ok": true
+      }
+    ],
+    "all_agree": true
+  },
+  "workers_used": 1
+}

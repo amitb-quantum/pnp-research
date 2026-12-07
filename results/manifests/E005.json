@@ -1,0 +1,6 @@
+{
+  "experiment_id": "E005",
+  "preregistration_sha256": "f2e703b12767a64784a3dee2f34492aa58972a42c8bc69784c9fa0beeb20d214",
+  "result_sha256": "8dc6a70d1ca9bda98c4ac084d2e1d0380480db8f97ca3dab32e71a5deec6cb0a",
+  "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY"
+}

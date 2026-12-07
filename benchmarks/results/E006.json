@@ -1,0 +1,65 @@
+{
+  "experiment_id": "E006",
+  "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+  "linear_gf2": {
+    "enumeration_assignments_examined": 1024,
+    "enumeration_solutions": 1,
+    "gaussian_bit_operations": 340,
+    "gaussian_matches_hidden": true,
+    "rank": 10,
+    "seed": 0,
+    "statement": "Full-rank linear equations over GF(2) are solved here by Gaussian elimination. Enumeration examines 2^n assignments of the same system. The gap is caused by using the linear structure. It is not evidence about unrestricted SAT.",
+    "width": 10
+  },
+  "non_claims": [
+    "Finite runtimes are not asymptotic bounds.",
+    "Solver-reported UNSAT is a cross-check unless unsat_evidence names an exhaustive or structural check.",
+    "No statement in this file asserts P = NP or P \u2260 NP."
+  ],
+  "nonlinear_toy": {
+    "cnf_variables": 12,
+    "exhaustive": {
+      "assignments_examined": 1077,
+      "backend": "exhaustive",
+      "detail": "",
+      "encoding_size": 96,
+      "operations": 1077,
+      "outcome": "SAT",
+      "seconds": 0.001374,
+      "unsat_evidence": "none",
+      "verification_steps": 46,
+      "witness_verified": true
+    },
+    "preimages_by_enumeration_of_the_function": 1,
+    "seed": 1,
+    "statement": "A preimage exists because the target was produced by the function. Existence supplied the output, not an algorithm. The CNF encoding was then solved by search on a six-bit toy. That is not a general inversion theorem and not a cryptographic attack.",
+    "width": 6,
+    "z3": {
+      "assignments_examined": 1,
+      "backend": "z3",
+      "detail": "",
+      "encoding_size": 96,
+      "operations": 30,
+      "outcome": "SAT",
+      "seconds": 0.001657,
+      "unsat_evidence": "none",
+      "verification_steps": 46,
+      "witness_verified": true
+    }
+  },
+  "peak_rss_mb_at_record": 65.383,
+  "preregistration_sha256": "9c6b4467cfb44c5cc7ed598214cb71c4bad7938523e75556d3d5a5606c714e63",
+  "records": [],
+  "resource_limits": {
+    "gpu_note": "An NVIDIA GeForce RTX 5090 is visible from WSL through nvidia-smi. The initial campaign does not launch a GPU workload.\n",
+    "gpu_workloads": false,
+    "max_campaign_seconds": 900,
+    "max_memory_mb_per_process": 4096,
+    "max_seconds_per_solver": 60,
+    "max_worker_processes": 4,
+    "paid_api_calls": false,
+    "workers_used_by_initial_campaign": 1
+  },
+  "timestamp_utc": "2026-12-07T05:47:50.730767+00:00",
+  "workers_used": 1
+}

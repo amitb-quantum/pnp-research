@@ -13,4 +13,7 @@
 | D009 | H002 is the selected first investigation | It is a precise, local claim about unit propagation and pure literals. It can be falsified by a finite formula. It is not a disguised attempt to settle P versus NP |
 | D010 | No remote, no publication, no CMI submission | The rules page says CMI does not accept direct submissions. None will be made |
 
-Entries below this line are added only after the corresponding action.
+| D011 | Run the preregistered campaign as one worker, 10-second solver cap | Completed in 0.535 seconds and about 65 MB. No timeout occurred |
+| D012 | Treat H002, H003, and H005 as falsified only after the JSON existed | Done. Counterexample notes cite the raw files |
+| D013 | Pin Mathlib at the commit Lake resolved for tag `v4.30.0` | `c5ea00351c28e24afc9f0f84379aa41082b1188f` in `lake-manifest.json`. Global elan default unchanged |
+| D014 | Do not promote the Boolean Lean lemmas to a statement about P or NP | `#print axioms` shows only `propext`. Scope written in `verification/axiom_audits/MATHLIB_AUDIT.md` |

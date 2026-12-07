@@ -1,0 +1,120 @@
+{
+  "disjoint": {
+    "components": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    ],
+    "exhaustive": {
+      "assignments_examined": 834,
+      "backend": "exhaustive",
+      "detail": "",
+      "encoding_size": 128,
+      "operations": 834,
+      "outcome": "SAT",
+      "seconds": 0.001318,
+      "unsat_evidence": "none",
+      "verification_steps": 50,
+      "witness_verified": true
+    },
+    "id": "two-blocks",
+    "kind": "disjoint_union",
+    "note": "The union has a Cartesian assignment space of size 2^{n1+n2}. The two blocks together have assignment spaces of size 2^{n1} and 2^{n2}. Early exit means the implemented exhaustive counts need not realize those worst-case sizes. Separating the blocks uses the absence of cross-clauses. It does not decide unrestricted SAT.",
+    "num_clauses": 32,
+    "num_vars": 12,
+    "part_exhaustive_examined": 16,
+    "search_space_separate_sum": 128,
+    "search_space_union": 4096
+  },
+  "experiment_id": "E004",
+  "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+  "non_claims": [
+    "Finite runtimes are not asymptotic bounds.",
+    "Solver-reported UNSAT is a cross-check unless unsat_evidence names an exhaustive or structural check.",
+    "No statement in this file asserts P = NP or P \u2260 NP."
+  ],
+  "peak_rss_mb_at_record": 65.312,
+  "preregistration_sha256": "44b4e6626a0569eb7117620c9a68326c5ff4547b386e05d6f62dd3af039407cd",
+  "records": [],
+  "resource_limits": {
+    "gpu_note": "An NVIDIA GeForce RTX 5090 is visible from WSL through nvidia-smi. The initial campaign does not launch a GPU workload.\n",
+    "gpu_workloads": false,
+    "max_campaign_seconds": 900,
+    "max_memory_mb_per_process": 4096,
+    "max_seconds_per_solver": 60,
+    "max_worker_processes": 4,
+    "paid_api_calls": false,
+    "workers_used_by_initial_campaign": 1
+  },
+  "timestamp_utc": "2026-12-07T05:47:50.517045+00:00",
+  "treewidth_claim": {
+    "domain": "the eight listed seeds only",
+    "maximum": 2,
+    "statement": "Every formula produced by random_k_sat with n=8, m=34, width=3, and seed in 0..7 has primal-graph treewidth at most 2.\n"
+  },
+  "treewidth_claim_holds_on_sample": false,
+  "treewidth_samples": [
+    {
+      "components": 1,
+      "edges": 28,
+      "seed": 0,
+      "treewidth": 7
+    },
+    {
+      "components": 1,
+      "edges": 27,
+      "seed": 1,
+      "treewidth": 6
+    },
+    {
+      "components": 1,
+      "edges": 28,
+      "seed": 2,
+      "treewidth": 7
+    },
+    {
+      "components": 1,
+      "edges": 28,
+      "seed": 3,
+      "treewidth": 7
+    },
+    {
+      "components": 1,
+      "edges": 26,
+      "seed": 4,
+      "treewidth": 6
+    },
+    {
+      "components": 1,
+      "edges": 28,
+      "seed": 5,
+      "treewidth": 7
+    },
+    {
+      "components": 1,
+      "edges": 28,
+      "seed": 6,
+      "treewidth": 7
+    },
+    {
+      "components": 1,
+      "edges": 28,
+      "seed": 7,
+      "treewidth": 7
+    }
+  ],
+  "workers_used": 1
+}

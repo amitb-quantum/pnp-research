@@ -1,0 +1,91 @@
+{
+  "experiment_id": "H002",
+  "falsified": true,
+  "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+  "hypothesis": "Unit propagation together with pure-literal elimination decides every CNF formula, returning SAT or UNSAT without branching.\n",
+  "non_claims": [
+    "Finite runtimes are not asymptotic bounds.",
+    "Solver-reported UNSAT is a cross-check unless unsat_evidence names an exhaustive or structural check.",
+    "No statement in this file asserts P = NP or P \u2260 NP."
+  ],
+  "peak_rss_mb_at_record": 65.402,
+  "preregistration_sha256": "8265548e56c70848350ec8b01cbba91222be7f9b3f9199189a22fe702b7e9445",
+  "records": [],
+  "resource_limits": {
+    "gpu_note": "An NVIDIA GeForce RTX 5090 is visible from WSL through nvidia-smi. The initial campaign does not launch a GPU workload.\n",
+    "gpu_workloads": false,
+    "max_campaign_seconds": 900,
+    "max_memory_mb_per_process": 4096,
+    "max_seconds_per_solver": 60,
+    "max_worker_processes": 4,
+    "paid_api_calls": false,
+    "workers_used_by_initial_campaign": 1
+  },
+  "status_rule": "The statement is falsified by any preregistered formula on which the propagation-only procedure returns UNKNOWN while exhaustive search returns SAT or UNSAT.\n",
+  "timestamp_utc": "2026-12-07T05:47:50.738822+00:00",
+  "trials": [
+    {
+      "exhaustive": {
+        "assignments_examined": 4,
+        "backend": "exhaustive",
+        "detail": "all 4 assignments were checked",
+        "encoding_size": 12,
+        "operations": 4,
+        "outcome": "UNSAT",
+        "seconds": 2.7e-05,
+        "unsat_evidence": "exhaustive-enumeration",
+        "verification_steps": null,
+        "witness_verified": null
+      },
+      "falsifying": true,
+      "id": "resistant-unsat",
+      "kind": "propagation_resistant_unsat",
+      "num_clauses": 4,
+      "num_vars": 2,
+      "propagation": {
+        "assignments_examined": 0,
+        "backend": "dpll:unit_and_pure",
+        "detail": "unit propagation and pure-literal elimination did not decide the formula",
+        "encoding_size": 12,
+        "operations": 5,
+        "outcome": "UNKNOWN",
+        "seconds": 1.3e-05,
+        "unsat_evidence": "none",
+        "verification_steps": null,
+        "witness_verified": null
+      }
+    },
+    {
+      "exhaustive": {
+        "assignments_examined": 4,
+        "backend": "exhaustive",
+        "detail": "",
+        "encoding_size": 9,
+        "operations": 4,
+        "outcome": "SAT",
+        "seconds": 5e-06,
+        "unsat_evidence": "none",
+        "verification_steps": 4,
+        "witness_verified": true
+      },
+      "falsifying": true,
+      "id": "resistant-sat",
+      "kind": "propagation_resistant_sat",
+      "num_clauses": 3,
+      "num_vars": 2,
+      "propagation": {
+        "assignments_examined": 0,
+        "backend": "dpll:unit_and_pure",
+        "detail": "unit propagation and pure-literal elimination did not decide the formula",
+        "encoding_size": 9,
+        "operations": 4,
+        "outcome": "UNKNOWN",
+        "seconds": 5e-06,
+        "unsat_evidence": "none",
+        "verification_steps": null,
+        "witness_verified": null
+      }
+    }
+  ],
+  "workers_used": 1
+}

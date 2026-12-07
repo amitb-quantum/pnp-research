@@ -26,3 +26,4 @@ wsl.exe -d Ubuntu-26.04 -e bash -lc 'cd ~/projects/pnp-research && make test'
 
 Resource caps for the initial campaign are in `config/resource_limits.yaml`.
 Session instructions for the research agent are in `AGENTS.md`.
+The first campaign is written up in `reports/milestone_reports/INITIAL_RESEARCH_REPORT.md`.

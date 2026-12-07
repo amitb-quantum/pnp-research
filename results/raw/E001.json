@@ -1,0 +1,182 @@
+{
+  "experiment_id": "E001",
+  "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b",
+  "non_claims": [
+    "Finite runtimes are not asymptotic bounds.",
+    "Solver-reported UNSAT is a cross-check unless unsat_evidence names an exhaustive or structural check.",
+    "No statement in this file asserts P = NP or P \u2260 NP."
+  ],
+  "peak_rss_mb_at_record": 22.934,
+  "preregistration_sha256": "d35553b6d6a6a52d142a6189698b5e5594b2f06c9ce755f69362f81379df0523",
+  "pysat_backends_discovered": [
+    "minisat22",
+    "glucose3",
+    "glucose4",
+    "cadical103",
+    "cadical153",
+    "cadical195",
+    "maplechrono",
+    "maplecm",
+    "maplesat",
+    "mergesat3",
+    "lingeling",
+    "minisat-gh"
+  ],
+  "records": [
+    {
+      "id": "random-n8-s1",
+      "kind": "random_k_sat",
+      "num_clauses": 20,
+      "num_vars": 8,
+      "seed": 1,
+      "solvers": [
+        {
+          "assignments_examined": 35,
+          "backend": "exhaustive",
+          "detail": "",
+          "encoding_size": 80,
+          "operations": 35,
+          "outcome": "SAT",
+          "search_via_decision_calls": 9,
+          "search_via_decision_outcome": "SAT",
+          "search_via_decision_verified": true,
+          "seconds": 7e-05,
+          "solver": "exhaustive",
+          "unsat_evidence": "none",
+          "verification_steps": 30,
+          "witness_verified": true
+        }
+      ]
+    },
+    {
+      "id": "random-n10-s2",
+      "kind": "random_k_sat",
+      "num_clauses": 30,
+      "num_vars": 10,
+      "seed": 2,
+      "solvers": [
+        {
+          "assignments_examined": 24,
+          "backend": "exhaustive",
+          "detail": "",
+          "encoding_size": 120,
+          "operations": 24,
+          "outcome": "SAT",
+          "search_via_decision_calls": 11,
+          "search_via_decision_outcome": "SAT",
+          "search_via_decision_verified": true,
+          "seconds": 4.4e-05,
+          "solver": "exhaustive",
+          "unsat_evidence": "none",
+          "verification_steps": 46,
+          "witness_verified": true
+        }
+      ]
+    },
+    {
+      "id": "random-n12-s3",
+      "kind": "random_k_sat",
+      "num_clauses": 40,
+      "num_vars": 12,
+      "seed": 3,
+      "solvers": [
+        {
+          "assignments_examined": 17,
+          "backend": "exhaustive",
+          "detail": "",
+          "encoding_size": 160,
+          "operations": 17,
+          "outcome": "SAT",
+          "search_via_decision_calls": 13,
+          "search_via_decision_outcome": "SAT",
+          "search_via_decision_verified": true,
+          "seconds": 3.8e-05,
+          "solver": "exhaustive",
+          "unsat_evidence": "none",
+          "verification_steps": 67,
+          "witness_verified": true
+        }
+      ]
+    },
+    {
+      "id": "planted-n10-s4",
+      "kind": "planted_k_sat",
+      "num_clauses": 30,
+      "num_vars": 10,
+      "planted_verified": true,
+      "seed": 4,
+      "solvers": [
+        {
+          "assignments_examined": 289,
+          "backend": "exhaustive",
+          "detail": "",
+          "encoding_size": 120,
+          "operations": 289,
+          "outcome": "SAT",
+          "search_via_decision_calls": 11,
+          "search_via_decision_outcome": "SAT",
+          "search_via_decision_verified": true,
+          "seconds": 0.00041,
+          "solver": "exhaustive",
+          "unsat_evidence": "none",
+          "verification_steps": 49,
+          "witness_verified": true
+        }
+      ]
+    },
+    {
+      "id": "contradictory-units",
+      "kind": "contradictory_pair",
+      "num_clauses": 2,
+      "num_vars": 1,
+      "solvers": [
+        {
+          "assignments_examined": 2,
+          "backend": "exhaustive",
+          "detail": "all 2 assignments were checked",
+          "encoding_size": 4,
+          "operations": 2,
+          "outcome": "UNSAT",
+          "seconds": 4e-06,
+          "solver": "exhaustive",
+          "unsat_evidence": "exhaustive-enumeration",
+          "verification_steps": null,
+          "witness_verified": null
+        }
+      ]
+    },
+    {
+      "id": "resistant-unsat",
+      "kind": "propagation_resistant_unsat",
+      "num_clauses": 4,
+      "num_vars": 2,
+      "solvers": [
+        {
+          "assignments_examined": 4,
+          "backend": "exhaustive",
+          "detail": "all 4 assignments were checked",
+          "encoding_size": 12,
+          "operations": 4,
+          "outcome": "UNSAT",
+          "seconds": 5e-06,
+          "solver": "exhaustive",
+          "unsat_evidence": "exhaustive-enumeration",
+          "verification_steps": null,
+          "witness_verified": null
+        }
+      ]
+    }
+  ],
+  "resource_limits": {
+    "gpu_note": "An NVIDIA GeForce RTX 5090 is visible from WSL through nvidia-smi. The initial campaign does not launch a GPU workload.\n",
+    "gpu_workloads": false,
+    "max_campaign_seconds": 900,
+    "max_memory_mb_per_process": 4096,
+    "max_seconds_per_solver": 60,
+    "max_worker_processes": 4,
+    "paid_api_calls": false,
+    "workers_used_by_initial_campaign": 1
+  },
+  "timestamp_utc": "2026-12-07T05:47:50.208030+00:00",
+  "workers_used": 1
+}

@@ -1,0 +1,58 @@
+{
+  "files": [
+    {
+      "file": "E001.json",
+      "experiment_id": "E001",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b",
+      "outcome_counts": {
+        "SAT": 4,
+        "UNSAT": 2
+      }
+    },
+    {
+      "file": "E002.json",
+      "experiment_id": "E002",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+      "outcome_counts": {
+        "SAT": 20,
+        "UNSAT": 10
+      }
+    },
+    {
+      "file": "E003.json",
+      "experiment_id": "E003",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+      "outcome_counts": {
+        "SAT": 11,
+        "UNKNOWN": 6,
+        "UNSAT": 8
+      }
+    },
+    {
+      "file": "E004.json",
+      "experiment_id": "E004",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+      "outcome_counts": {}
+    },
+    {
+      "file": "E005.json",
+      "experiment_id": "E005",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+      "outcome_counts": {}
+    },
+    {
+      "file": "E006.json",
+      "experiment_id": "E006",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+      "outcome_counts": {}
+    },
+    {
+      "file": "H002.json",
+      "experiment_id": "H002",
+      "git_commit": "ae05a2de49b8d786e94fc05359b233bec984c93b-DIRTY",
+      "outcome_counts": {
+        "H002_falsified=True": 1
+      }
+    }
+  ]
+}

@@ -17,6 +17,6 @@ Inspection date for this session: 2026-12-06. "Inspected" means the text was ret
 | S11 | Arora and Barak, *Computational Complexity* | No | Textbook. Not reproduced and not re-read |
 | S12 | Sipser, *Introduction to the Theory of Computation* | No | Textbook. Not reproduced and not re-read |
 | S13 | PySAT documentation, pysathq.github.io | No, the documentation site was not re-read | The installed package was executed. Backend names come from that execution |
-| S14 | Mathlib4 repository | Pending the formal build | No third-party complexity formalization is imported |
+| S14 | Mathlib4 at `c5ea00351c28e24afc9f0f84379aa41082b1188f` | Module headers and the polynomial-time TM definitions in `TuringMachine/Computable.lean` were read. The library was not read in full | No definition of the class NP was found in `Mathlib/Computability` during this audit. None was imported as one |
 
 Do not promote a citation from "not opened" to "inspected" without a retrieval record.
