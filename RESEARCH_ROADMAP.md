@@ -28,4 +28,4 @@ R001–R005 do not justify another implementation phase. The backdoor question t
 
 The TM2 verifier and a machine-checked pigeonhole certificate stay deferred. Either one would still be far from a separation or a collapse. Neither starts without a new decision-log entry.
 
-Phase 3B closed the logarithmic unit-propagation question. The promise problem is in deterministic quasipolynomial time by Szeider's detection bound, and no polynomial algorithm or transferable conditional lower bound was found. It is not a scheduled experiment. The SAT-backdoor direction is closed. A new direction requires a new decision-log entry and is not implied by the unread 2026 survey.
+The campaign is dormant. Phase 3B closed the logarithmic unit-propagation question. The SAT-backdoor direction is closed. Nothing on this roadmap is scheduled. A new direction requires a new decision-log entry and the conditions in `PROJECT_CLOSEOUT.md`. The unread 2026 survey does not by itself reopen the work.

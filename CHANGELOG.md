@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Closed the campaign. Status is DORMANT — AVAILABLE FOR FUTURE RESEARCH. The closeout record is `PROJECT_CLOSEOUT.md`.
+- No new hypothesis, experiment, package, or publication.
+
 ## 0.4.0
 
 - Reviewed the logarithmic strong unit-propagation promise problem against Hemaspaandra and Narváez, the restarts paper, Beame and Pitassi, de Rezende, and Carenini and de Rezende.

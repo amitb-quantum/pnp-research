@@ -1,6 +1,8 @@
 # Research status
 
-Updated after Phase 3B, 2026-12-07.
+**DORMANT — AVAILABLE FOR FUTURE RESEARCH.**
+
+Updated at closeout, 2026-12-07. The SAT-backdoor direction is closed. The record is `PROJECT_CLOSEOUT.md`.
 
 Code commit for the campaign: `ae05a2de49b8d786e94fc05359b233bec984c93b`.
 E001 recorded that commit. Later result files were written during the run, so their `git_commit` field ends in `-DIRTY`. The dirty flag is the appearance of those output files, not an edit to the solvers.
@@ -13,10 +15,11 @@ Phase 2 began from `5ec26e633262a62cdbc81b6b622c5c826de19977`. Both objects are 
 | M2 Baseline | PASS | Tests passed again (25). The original campaign finished in 0.535 seconds and about 65 MB, one worker. Results are empirical. No new campaign was run |
 | M3 Hypothesis discovery | PASS | Five hypotheses were written before the run. H002, H003, and H005 were falsified. They are not discoveries. H001 is untouched. H004 remains a finite observation and is not the Lean bound |
 | M4 Formal development | PASS for the verifier and a source-level quadratic bound | `verify_iff_satisfies` and `verifyWork_quadratic` build. A Turing-machine proof was not obtained. See C020 |
-| M5 Breakthrough assessment | NOT STARTED | No candidate proof exists. Phase 3 and Phase 3B both recommend NO-GO |
+| M5 Breakthrough assessment | NOT STARTED | No candidate proof exists. The campaign ends on the accepted NO-GO. M5 is not implied by dormancy |
 | Phase 3 structural review | CLOSED, NO-GO | Backdoor literature read. Controls in `results/raw/phase3_controls.json`. No new tractable family |
-| Phase 3B logarithmic UP promise | CLOSED, NO-GO | Quasipolynomial upper bound already published. Direction closed. Survey body of Gaspers and Szeider 2026 not obtained |
+| Phase 3B logarithmic UP promise | CLOSED, NO-GO, accepted | Quasipolynomial upper bound already published. Direction closed. Survey body of Gaspers and Szeider 2026 not obtained |
+| Campaign | DORMANT — AVAILABLE FOR FUTURE RESEARCH | Closeout recorded. No Phase 4. No new hypothesis |
 
 P versus NP is open in this repository.
 
-No credible new mathematical insight beyond established results was produced. The falsified hypotheses are failures of restricted procedures. The Lean theorems check a verifier and an operation count. The Phase 3 backdoor statements are theorems that were read, not theorems that were proved here. Phase 3B places the logarithmic unit-propagation promise problem in deterministic quasipolynomial time by a published bound, and does not place it in P. That is not a separation or a collapse. The SAT-backdoor direction is closed. Phase 4 has not been authorized.
+No novel mathematical contribution is claimed. The falsified hypotheses are failures of restricted procedures. The Lean theorems check a verifier and an operation count. The Phase 3 and Phase 3B statements are theorems that were read, or substitutions into those theorems. They are not a separation or a collapse. Reopening requires a new decision-log entry and the conditions in `PROJECT_CLOSEOUT.md`.
