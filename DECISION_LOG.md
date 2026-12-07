@@ -16,4 +16,6 @@
 | D011 | Run the preregistered campaign as one worker, 10-second solver cap | Completed in 0.535 seconds and about 65 MB. No timeout occurred |
 | D012 | Treat H002, H003, and H005 as falsified only after the JSON existed | Done. Counterexample notes cite the raw files |
 | D013 | Pin Mathlib at the commit Lake resolved for tag `v4.30.0` | `c5ea00351c28e24afc9f0f84379aa41082b1188f` in `lake-manifest.json`. Global elan default unchanged |
-| D014 | Do not promote the Boolean Lean lemmas to a statement about P or NP | `#print axioms` shows only `propext`. Scope written in `verification/axiom_audits/MATHLIB_AUDIT.md` |
+| D014 | Do not promote the Boolean Lean lemmas to a statement about P or NP | `#print axioms` shows only `propext` for the Phase 1 lemmas. Scope written in `verification/axiom_audits/MATHLIB_AUDIT.md` |
+| D015 | Proceed with Option A only | Machine-check the verifier and a source-level polynomial bound. Do not start Option B. Do not search for a polynomial-time 3-SAT algorithm |
+| D016 | Classify `verifyWork_quadratic` as an operation count, not as a Turing-machine theorem | Mathlib's `TM2ComputableInPolyTime` needs a program, an encoding, and a simulation that this phase did not build. `Quot.sound` in the new printout is a kernel axiom, not a custom SAT axiom |

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Machine-checked the SAT witness verifier: acceptance is equivalent to a total, in-range, satisfying assignment, including empty clauses, empty formulas, wrong lengths, and index boundaries.
+- Proved a quadratic operation-count bound for that verifier in an explicit sequential bit-cost model. This is not a `TM2ComputableInPolyTime` theorem.
+- Recorded SAT self-reducibility and a verification-to-discovery survey as literature, not as new results.
+- Read Cook 1971, Karp 1972, Cook–Reckhow 1979, and the Razborov–Rudich preprint, with the source limits stated in the register. Levin 1973, Baker–Gill–Solovay, and Aaronson–Wigderson 2008 remain unread.
+- Fixed `scripts/verify_proofs.sh` so the axiom audit path is the repository root after `lake` changes directory.
+
 ## 0.1.0
 
 - Created the isolated project, Conda environment, and local git repository.

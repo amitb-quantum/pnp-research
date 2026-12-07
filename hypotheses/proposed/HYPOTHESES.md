@@ -36,7 +36,7 @@ Status. FALSIFIED. E004 computed elimination widths 7, 6, 7, 7, 6, 7, 7, 7. See 
 
 Statement. On each satisfiable instance in the E001 preregistration, the verifier's literal inspections are at most the encoding size, and the exhaustive solver's assignment count is recorded separately.
 
-Status. EMPIRICAL and RESTRICTED to the E001 instances and to this verifier and this enumerator. On the four satisfiable instances the verifier inspected 30, 46, 67, and 49 literals, while exhaustive search stopped after 35, 24, 17, and 289 assignments. Those search counts are early exits, not 2^n. The two unsatisfiable instances were fully enumerated (2 and 4 assignments). This does not prove that every search algorithm is slower than verification.
+Status. EMPIRICAL and RESTRICTED to the E001 instances and to this verifier and this enumerator. On the four satisfiable instances the verifier inspected 30, 46, 67, and 49 literals, while exhaustive search stopped after 35, 24, 17, and 289 assignments. Those search counts are early exits, not 2^n. The two unsatisfiable instances were fully enumerated (2 and 4 assignments). This does not prove that every search algorithm is slower than verification. The Phase 2 Lean bound is a separate statement about `verifyWork` only. It does not upgrade this row.
 
 ## H005 — forward chaining without the Horn restriction
 

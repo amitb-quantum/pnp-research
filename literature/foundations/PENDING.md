@@ -1,1 +1,1 @@
-Pending. No results have been produced in this directory.
+Cook 1971 and Karp 1972 were read in Phase 2, with the OCR limits in `literature/SOURCE_REGISTER.md`. Levin 1973 was not opened. The notes that were usable are in `literature/VERIFICATION_TO_DISCOVERY_SURVEY.md` and `theory/reductions/SAT_SELF_REDUCIBILITY.md`.

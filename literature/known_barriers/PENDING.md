@@ -1,1 +1,1 @@
-Pending. No results have been produced in this directory.
+The Razborov–Rudich preprint was read in Phase 2. Baker–Gill–Solovay 1975 and Aaronson–Wigderson 2008 were not opened. Relativization and algebrization in this repository still rest on Cook's problem statement and Aaronson's 2017 survey.
