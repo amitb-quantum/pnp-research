@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Reviewed strong and weak backdoors, deletion backdoors, heterogeneous classes, backdoor depth, and backdoor DNFs against the papers that could be retrieved.
+- Recorded the conditional bound `T_detect + 2^k p(N)` and the distinction between fixed-parameter tractability and the slice `k = O(log N)`.
+- Re-checked the H002 formulas and the eight signed 3-clauses. The H002 unsatisfiable example is a 2-CNF. A supplied size-1 strong 2-CNF-backdoor decides the eight-clause formula.
+- Classified R001–R005 as already solved, established, or insufficiently defined. No Phase 4 campaign was authorized.
+
 ## 0.2.0
 
 - Machine-checked the SAT witness verifier: acceptance is equivalent to a total, in-range, satisfying assignment, including empty clauses, empty formulas, wrong lengths, and index boundaries.

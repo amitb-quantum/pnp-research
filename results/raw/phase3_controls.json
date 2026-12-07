@@ -1,0 +1,320 @@
+{
+  "purpose": "elementary controls for Phase 3; not a new algorithm",
+  "formulas": {
+    "h002_unsat_already_2cnf": {
+      "num_vars": 2,
+      "num_clauses": 4,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ],
+      "is_2cnf": true,
+      "is_horn": false,
+      "exhaustive": "UNSAT",
+      "exhaustive_examined": 4,
+      "two_sat": "UNSAT",
+      "two_sat_operations": 8,
+      "horn_guard": "ERROR",
+      "unit_literals": [],
+      "pure_literals": [],
+      "propagation_outcome": "UNKNOWN",
+      "propagation_operations": 5
+    },
+    "h002_sat_already_2cnf": {
+      "num_vars": 2,
+      "num_clauses": 3,
+      "clauses": [
+        [
+          1,
+          2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "is_2cnf": true,
+      "is_horn": false,
+      "exhaustive": "SAT",
+      "exhaustive_examined": 4,
+      "two_sat": "SAT",
+      "two_sat_operations": 7,
+      "horn_guard": "ERROR",
+      "unit_literals": [],
+      "pure_literals": [],
+      "propagation_outcome": "UNKNOWN",
+      "propagation_operations": 4,
+      "exhaustive_verified": true
+    },
+    "all_eight_signed_3clauses": {
+      "num_vars": 3,
+      "num_clauses": 8,
+      "clauses": [
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          -3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          -3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          1,
+          2,
+          -3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "is_2cnf": false,
+      "is_horn": false,
+      "exhaustive": "UNSAT",
+      "exhaustive_examined": 8,
+      "two_sat": "ERROR",
+      "two_sat_operations": 0,
+      "horn_guard": "ERROR",
+      "unit_literals": [],
+      "pure_literals": [],
+      "propagation_outcome": "UNKNOWN",
+      "propagation_operations": 9
+    },
+    "seven_clauses_drop_positive": {
+      "num_vars": 3,
+      "num_clauses": 7,
+      "clauses": [
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          2,
+          -3
+        ],
+        [
+          -1,
+          2,
+          3
+        ],
+        [
+          1,
+          -2,
+          -3
+        ],
+        [
+          1,
+          -2,
+          3
+        ],
+        [
+          1,
+          2,
+          -3
+        ]
+      ],
+      "is_2cnf": false,
+      "is_horn": false,
+      "exhaustive": "SAT",
+      "exhaustive_examined": 1,
+      "two_sat": "ERROR",
+      "two_sat_operations": 0,
+      "horn_guard": "ERROR",
+      "unit_literals": [],
+      "pure_literals": [],
+      "propagation_outcome": "UNKNOWN",
+      "propagation_operations": 8,
+      "exhaustive_verified": true
+    }
+  },
+  "supplied_backdoor_x_on_eight": {
+    "backdoor": [
+      1
+    ],
+    "branch_count": 2,
+    "decision": "UNSAT",
+    "branches": [
+      {
+        "assignment_on_backdoor": {
+          "1": false
+        },
+        "residual_is_2cnf": true,
+        "residual_is_horn": false,
+        "residual_clauses": [
+          [
+            -2,
+            -3
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "two_sat": "UNSAT",
+        "two_sat_operations": 10
+      },
+      {
+        "assignment_on_backdoor": {
+          "1": true
+        },
+        "residual_is_2cnf": true,
+        "residual_is_horn": false,
+        "residual_clauses": [
+          [
+            -2,
+            -3
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "two_sat": "UNSAT",
+        "two_sat_operations": 10
+      }
+    ]
+  },
+  "supplied_backdoor_x_on_seven": {
+    "backdoor": [
+      1
+    ],
+    "branch_count": 2,
+    "decision": "SAT",
+    "branches": [
+      {
+        "assignment_on_backdoor": {
+          "1": false
+        },
+        "residual_is_2cnf": true,
+        "residual_is_horn": true,
+        "residual_clauses": [
+          [
+            -2,
+            -3
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            2,
+            -3
+          ]
+        ],
+        "two_sat": "SAT",
+        "two_sat_operations": 9,
+        "reconstructed": {
+          "1": false,
+          "2": false,
+          "3": false
+        },
+        "reconstructed_verified": true
+      },
+      {
+        "assignment_on_backdoor": {
+          "1": true
+        },
+        "residual_is_2cnf": true,
+        "residual_is_horn": false,
+        "residual_clauses": [
+          [
+            -2,
+            -3
+          ],
+          [
+            -2,
+            3
+          ],
+          [
+            2,
+            -3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "two_sat": "UNSAT",
+        "two_sat_operations": 10
+      }
+    ]
+  },
+  "deletion_search_k1_all_eight_signed_3clauses": {
+    "found": [
+      1
+    ],
+    "nodes": 2,
+    "variable_trials": 1
+  },
+  "deletion_search_k1_seven_clauses_drop_positive": {
+    "found": [
+      1
+    ],
+    "nodes": 2,
+    "variable_trials": 1
+  }
+}

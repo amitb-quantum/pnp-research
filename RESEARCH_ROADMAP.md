@@ -22,6 +22,10 @@ The initial session stops after the bounded campaign. Later work requires a new 
 - Contacting CMI, journals, or outside reviewers.
 - A public git remote.
 
-## If the session continues later
+## After Phase 3
 
-The next useful target is a machine-checked statement of polynomial-time many-one reduction for a tiny, fully specified language, or a certified UNSAT proof for one pigeonhole instance. Either target is still far from a separation or a collapse. It should be chosen in the decision log, not started because it sounds closer to the Millennium problem.
+R001–R005 do not justify another implementation phase. The backdoor question they restate is already answered for Horn, 2-CNF, and Horn ∪ 2-CNF, including the logarithmic-size slice of the strong problems, by the theorems in `literature/STRUCTURAL_TRACTABILITY_SURVEY.md`.
+
+The TM2 verifier and a machine-checked pigeonhole certificate stay deferred. Either one would still be far from a separation or a collapse. Neither starts without a new decision-log entry.
+
+The logarithmic unit-propagation slice is written down as a question the opened papers do not finish. It is not a scheduled experiment.

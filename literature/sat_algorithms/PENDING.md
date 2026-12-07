@@ -1,1 +1,1 @@
-No SAT-algorithm survey was opened in Phase 2. The clause-learning paragraph in `literature/VERIFICATION_TO_DISCOVERY_SURVEY.md` is limited to the solvers already executed in E002.
+Phase 3 reviewed backdoor detection, propagation sub-solvers, probing, and learning-sensitive backdoors. The notes are in `literature/STRUCTURAL_TRACTABILITY_SURVEY.md`. A general SAT-algorithm survey was not written, and the 2025 backdoor survey was not opened.
