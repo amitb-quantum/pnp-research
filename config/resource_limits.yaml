@@ -1,0 +1,10 @@
+max_worker_processes: 4
+max_memory_mb_per_process: 4096
+max_seconds_per_solver: 60
+max_campaign_seconds: 900
+gpu_workloads: false
+paid_api_calls: false
+workers_used_by_initial_campaign: 1
+gpu_note: >
+  An NVIDIA GeForce RTX 5090 is visible from WSL through nvidia-smi.
+  The initial campaign does not launch a GPU workload.

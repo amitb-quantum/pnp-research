@@ -1,0 +1,14 @@
+experiment_id: E006
+title: Information and constraints
+solver_timeout_seconds: 10
+linear_width: 10
+linear_seed: 0
+nonlinear_width: 6
+nonlinear_seed: 1
+acceptance:
+  - Compare Gaussian bit operations with enumeration on one full-rank GF(2) system.
+  - Invert one synthetic and-xor circuit by enumerating the function and by solving its CNF.
+non_claims:
+  - No deployed hash, key, password, or account is a target.
+  - Existence of a preimage is not an inversion algorithm.
+  - Success at width 6 or 10 is not an asymptotic classification.

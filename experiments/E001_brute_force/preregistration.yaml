@@ -1,0 +1,18 @@
+experiment_id: E001
+title: Exhaustive search versus verification
+solver_timeout_seconds: 10
+solvers:
+  - exhaustive
+instances:
+  - {id: random-n8-s1, kind: random_k_sat, num_vars: 8, num_clauses: 20, width: 3, seed: 1}
+  - {id: random-n10-s2, kind: random_k_sat, num_vars: 10, num_clauses: 30, width: 3, seed: 2}
+  - {id: random-n12-s3, kind: random_k_sat, num_vars: 12, num_clauses: 40, width: 3, seed: 3}
+  - {id: planted-n10-s4, kind: planted_k_sat, num_vars: 10, num_clauses: 30, width: 3, seed: 4}
+  - {id: contradictory-units, kind: contradictory_pair}
+  - {id: resistant-unsat, kind: propagation_resistant_unsat}
+acceptance:
+  - A SAT witness must pass verify_assignment.
+  - Exhaustive UNSAT must name the evidence exhaustive-enumeration or empty-clause.
+  - Verification steps on one witness are recorded separately from assignments examined.
+non_claims:
+  - A gap between enumeration and verification on these instances is not a proof that P differs from NP.

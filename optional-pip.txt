@@ -1,0 +1,5 @@
+# Optional. Not required for the initial campaign.
+# pyeda 0.29.0 failed to build on this machine: GCC 15 rejects an
+# incompatible qsort function-pointer type in thirdparty/espresso/src/cofactor.c.
+# pycryptosat is installed with the main environment because a wheel was available.
+pyeda==0.29.0

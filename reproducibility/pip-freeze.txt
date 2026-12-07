@@ -1,0 +1,161 @@
+absl-py==2.5.1
+annotated-types @ conda-forge-build/annotated-types_1784935130617/work
+anyio @ conda-forge-build/bld/rattler-build_anyio_h5ded981_1793540058/work
+argon2-cffi @ conda-forge-build/argon2-cffi_1749017159514/work
+argon2-cffi-bindings @ conda-forge-build/argon2-cffi-bindings_1795293234778/work
+arrow @ conda-forge-build/bld/rattler-build_arrow_1760831179/work
+ast_serialize @ conda-forge-build/bld/rattler-build_ast-serialize_1792226506/work
+asttokens @ conda-forge-build/asttokens_1783975656336/work
+async-lru @ conda-forge-build/bld/rattler-build_async-lru_1791849022/work
+attrs @ conda-forge-build/bld/rattler-build_attrs_1773935801/work
+babel @ conda-forge-build/bld/rattler-build_babel_h5ded981_1795734188/work
+beautifulsoup4 @ conda-forge-build/beautifulsoup4_1780853104376/work
+bitarray==3.12.5
+bleach @ conda-forge-build/bld/rattler-build_bleach_1780675823/work
+certifi @ conda-forge-build/certifi_1795250546817/work/certifi
+cffi @ conda-forge-build/cffi_1794812599584/work
+charset-normalizer @ conda-forge-build/bld/rattler-build_charset-normalizer_h1114479_1795433160/work
+cloudpickle @ conda-forge-build/bld/rattler-build_cloudpickle_h5ded981_1795162952/work
+colorama @ conda-forge-build/colorama_1733218098505/work
+comm @ conda-forge-build/bld/rattler-build_comm_1753453984/work
+contourpy @ conda-forge-build/bld/rattler-build_contourpy_h9be0db6_1796289290/work
+coverage @ conda-forge-build/bld/rattler-build_coverage_h8b7ec3f_1795987726/work
+cycler @ conda-forge-build/bld/rattler-build_cycler_1764466758/work
+debugpy @ conda-forge-build/bld/rattler-build_debugpy_h80505a6_1793558459/work
+defusedxml @ conda-forge-build/defusedxml_1615232257335/work
+exceptiongroup @ conda-forge-build/bld/rattler-build_exceptiongroup_h5ded981_1795172939/work
+executing @ conda-forge-build/executing_1791894581174/work
+fastjsonschema @ conda-forge-build/bld/rattler-build_python-fastjsonschema_h5ded981_1793637414/work/dist
+fonttools @ conda-forge-build/bld/rattler-build_fonttools_h8b7ec3f_1796332067/work
+formulaic @ conda-forge-build/formulaic_1780453742147/work
+fqdn @ conda-forge-build/bld/rattler-build_fqdn_1790601212/work
+gmpy2 @ conda-forge-build/bld/rattler-build_gmpy2_h04c1168_1795317174/work
+h11 @ conda-forge-build/bld/rattler-build_h11_1767729720/work
+h2 @ conda-forge-build/bld/rattler-build_h2_1785796355/work
+hpack @ conda-forge-build/hpack_1782283902770/work
+httpcore @ conda-forge-build/bld/rattler-build_httpcore_1745602916/work
+httpx @ conda-forge-build/httpx_1795769626833/work
+hyperframe @ conda-forge-build/hyperframe_1737618333194/work
+hypothesis @ conda-forge-build/bld/rattler-build_hypothesis_hf77984d_1796605329/work
+idna @ conda-forge-build/bld/rattler-build_idna_h5ded981_1796396768/work
+immutabledict==4.3.1
+importlib_metadata @ conda-forge-build/bld/rattler-build_importlib-metadata_1792795043/work
+iniconfig @ conda-forge-build/iniconfig_1791588459171/work
+interface_meta @ conda-forge-build/interface_meta_1734284382083/work
+ipykernel @ conda-forge-build/bld/rattler-build_ipykernel_1790707928/work
+ipython @ conda-forge-build/bld/rattler-build_ipython_h53cf698_1795432404/work
+ipython_pygments_lexers @ conda-forge-build/bld/rattler-build_ipython_pygments_lexers_h5ded981_1796378023/work
+isoduration @ conda-forge-build/isoduration_1733493628631/work/dist
+jedi @ conda-forge-build/bld/rattler-build_jedi_1791846014/work
+Jinja2 @ conda-forge-build/bld/rattler-build_jinja2_1764517220/work
+joblib @ conda-forge-build/bld/rattler-build_joblib_1788177170/work
+json5 @ conda-forge-build/json5_1791598389899/work
+jsonpointer @ conda-forge-build/bld/rattler-build_jsonpointer_h5ded981_1794439671/work
+jsonschema @ conda-forge-build/bld/rattler-build_jsonschema_1787579299/work
+jsonschema-specifications @ file:///tmp/tmptzik3dqa/src
+jupyter-events @ conda-forge-build/bld/rattler-build_jupyter_events_1776861872/work
+jupyter-lsp @ conda-forge-build/bld/rattler-build_jupyter-lsp_1775136333/work/jupyter-lsp
+jupyter_builder @ conda-forge-build/bld/rattler-build_jupyter-builder_h5ded981_1795785655/work
+jupyter_client @ conda-forge-build/bld/rattler-build_jupyter_client_1787929615/work
+jupyter_core @ conda-forge-build/bld/rattler-build_jupyter_core_1760643864/work
+jupyter_server @ conda-forge-build/bld/rattler-build_jupyter_server_1789490136/work
+jupyter_server_terminals @ conda-forge-build/bld/rattler-build_jupyter_server_terminals_1768574057/work
+jupyterlab @ conda-forge-build/jupyterlab_1796324263396/work
+jupyterlab_pygments @ conda-forge-build/jupyterlab_pygments_1733328101776/work
+jupyterlab_server @ conda-forge-build/bld/rattler-build_jupyterlab_server_1789564314/work
+kiwisolver @ conda-forge-build/bld/rattler-build_kiwisolver_h9be0db6_1796311534/work
+lark @ conda-forge-build/lark_1761596826058/work
+librt @ conda-forge-build/bld/rattler-build_python-librt_h1b36aeb_1795879942/work
+markdown-it-py @ conda-forge-build/markdown-it-py_1794422489141/work
+MarkupSafe @ conda-forge-build/bld/rattler-build_markupsafe_h8b7ec3f_1794823807/work
+matplotlib==3.11.2
+matplotlib-inline @ conda-forge-build/bld/rattler-build_matplotlib-inline_h5ded981_1796205842/work
+mdurl @ conda-forge-build/mdurl_1733255585584/work
+mistune @ conda-forge-build/bld/rattler-build_mistune_1792409478/work
+mpmath @ conda-forge-build/mpmath_1773661943568/work
+munkres==1.1.4
+mypy @ conda-forge-build/bld/rattler-build_mypy_h1b36aeb_1793239997/work
+mypy_extensions @ conda-forge-build/bld/rattler-build_mypy_extensions_h5ded981_1795802978/work
+narwhals @ conda-forge-build/bld/rattler-build_narwhals_h5ded981_1796061005/work
+nbclient @ conda-forge-build/bld/rattler-build_nbclient_1788212974/work
+nbconvert @ conda-forge-build/bld/rattler-build_nbconvert-core_1791807053/work
+nbformat @ conda-forge-build/bld/rattler-build_nbformat_1787133512/work
+nest-asyncio2 @ conda-forge-build/bld/rattler-build_nest-asyncio2_h5ded981_1793096318/work
+networkx @ conda-forge-build/bld/rattler-build_networkx_1790068597/work
+notebook_shim @ conda-forge-build/notebook-shim_1733408315203/work
+numpy @ conda-forge-build/bld/rattler-build_numpy_he827f4e_1794816433/work/dist/numpy-2.5.5-cp312-cp312-linux_x86_64.whl#sha256=7c54d8ad1ea4be121b84a41477d7fe4d432572e06565c17ee8ad491171eb61a0
+ortools==9.15.6755
+overrides @ conda-forge-build/overrides_1734587627321/work
+packaging @ conda-forge-build/bld/rattler-build_packaging_hc364b38_1795582404/work
+pandas @ conda-forge-build/bld/rattler-build_pandas_h91ec553_1796487917/work
+pandocfilters @ conda-forge-build/bld/rattler-build_pandocfilters_1790829434/work
+parso @ conda-forge-build/bld/rattler-build_parso_1777722955/work
+pathspec @ conda-forge-build/pathspec_1777271521463/work
+patsy @ conda-forge-build/bld/rattler-build_patsy_1788106018/work
+pexpect @ conda-forge-build/pexpect_1733301927746/work
+pillow @ conda-forge-build/bld/rattler-build_pillow_h38079b3_1794884445/work
+platformdirs @ conda-forge-build/bld/rattler-build_platformdirs_h5ded981_1795817479/work
+pluggy @ conda-forge-build/bld/rattler-build_pluggy_1792063298/work
+# Editable install with no version control (pnp-research==0.1.0)
+-e $HOME/projects/pnp-research
+prometheus_client @ conda-forge-build/prometheus_client_1785015982725/work
+prompt_toolkit @ conda-forge-build/prompt-toolkit_1785160527032/work
+protobuf==6.33.6
+psutil @ conda-forge-build/bld/rattler-build_psutil_h1b36aeb_1794808647/work
+ptyprocess @ conda-forge-build/ptyprocess_1733302279685/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl#sha256=92c32ff62b5fd8cf325bec5ab90d7be3d2a8ca8c8a3813ff487a8d2002630d1f
+pure_eval @ conda-forge-build/pure_eval_1789159354067/work
+pycparser @ conda-forge-build/bld/rattler-build_pycparser_1792687210/work
+pycryptosat==5.18.1
+pydantic @ conda-forge-build/bld/rattler-build_pydantic_h5ded981_1795122247/work
+pydantic_core @ conda-forge-build/bld/rattler-build_pydantic-core_hc767a74_1795117584/work
+Pygments @ conda-forge-build/bld/rattler-build_pygments_1786995678/work
+pyparsing @ conda-forge-build/bld/rattler-build_pyparsing_1790063282/work
+PySide6==6.12.1
+pytest @ conda-forge-build/bld/rattler-build_pytest_hc364b38_1793214631/work
+pytest-cov @ conda-forge-build/bld/rattler-build_pytest-cov_1774139250/work
+pytest-timeout @ conda-forge-build/pytest-timeout_1746533033267/work
+python-dateutil @ conda-forge-build/bld/rattler-build_python-dateutil_h5ded981_1793535232/work
+python-json-logger @ conda-forge-build/python-json-logger_1786872698249/work
+python-sat==1.9.dev26
+PyYAML @ conda-forge-build/bld/rattler-build_pyyaml_h8b7ec3f_1795255203/work
+pyzmq @ conda-forge-build/bld/rattler-build_pyzmq_h8a5ba0d_1795495622/work
+referencing @ conda-forge-build/bld/rattler-build_referencing_1760379115/work
+requests @ conda-forge-build/bld/rattler-build_requests_1778851103/work
+rfc3339_validator @ conda-forge-build/rfc3339-validator_1733599910982/work
+rfc3986-validator @ conda-forge-build/rfc3986-validator_1598024191506/work
+rfc3987-syntax @ conda-forge-build/bld/rattler-build_rfc3987-syntax_1752876729/work
+rich @ conda-forge-build/bld/rattler-build_rich_1775991661/work/dist
+rpds-py @ conda-forge-build/bld/rattler-build_rpds-py_hc767a74_1795794072/work
+scipy @ conda-forge-build/bld/rattler-build_scipy-split_1796435914/work/dist/scipy-1.18.1-cp312-cp312-linux_x86_64.whl#sha256=1bc19d7346c66cd93e23b976224ae1740b064ce6a3520f45063253f7ffeff430
+seaborn @ conda-forge-build/seaborn-split_1733730015268/work
+Send2Trash @ conda-forge-build/bld/rattler-build_send2trash_h4a3486f_1794494271/work
+setuptools==84.2.1
+shiboken6==6.12.1
+six @ conda-forge-build/bld/rattler-build_six_1753199211/work
+sniffio @ conda-forge-build/sniffio_1762941432086/work
+sortedcontainers @ conda-forge-build/sortedcontainers_1738440353519/work
+soupsieve @ conda-forge-build/soupsieve_1796173667990/work
+stack_data @ conda-forge-build/stack_data_1733569443808/work
+statsmodels @ conda-forge-build/bld/rattler-build_statsmodels_1790033599/work
+sympy @ conda-forge-build/sympy_1771952240620/work
+terminado @ conda-forge-build/bld/rattler-build_terminado_1766513766/work
+tinycss2 @ conda-forge-build/tinycss2_1729802851396/work
+tomli @ conda-forge-build/bld/rattler-build_tomli_1791394576/work
+tornado @ conda-forge-build/bld/rattler-build_tornado_h1b36aeb_1796286631/work
+tqdm @ conda-forge-build/bld/rattler-build_tqdm_1789187326/work
+traitlets @ conda-forge-build/bld/rattler-build_traitlets_1785761789/work
+typing-inspection @ conda-forge-build/bld/rattler-build_typing-inspection_h5ded981_1793805183/work
+typing_extensions @ conda-forge-build/bld/rattler-build_typing_extensions_1783002732/work
+typing_utils @ conda-forge-build/typing_utils_1733331286120/work
+tzdata @ conda-forge-build/bld/rattler-build_python-tzdata_h5ded981_1793205938/work
+unicodedata2 @ conda-forge-build/unicodedata2_1796322681048/work
+uri-template @ conda-forge-build/uri-template_1733323593477/work/dist
+urllib3 @ conda-forge-build/bld/rattler-build_urllib3_h5ded981_1794575230/work
+wcwidth @ conda-forge-build/bld/rattler-build_wcwidth_hd139983_1796378376/work
+webcolors @ conda-forge-build/webcolors_1761899299899/work
+webencodings @ conda-forge-build/bld/rattler-build_webencodings_1792563247/work
+websocket-client @ conda-forge-build/bld/rattler-build_websocket-client_1788531123/work
+wheel==0.48.0
+wrapt @ conda-forge-build/bld/rattler-build_wrapt_h1b36aeb_1793358802/work
+z3-solver==5.5.0.0
+zipp @ conda-forge-build/bld/rattler-build_zipp_1792622774/work

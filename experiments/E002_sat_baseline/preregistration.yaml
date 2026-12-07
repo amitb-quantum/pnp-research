@@ -1,0 +1,23 @@
+experiment_id: E002
+title: SAT solver baseline
+solver_timeout_seconds: 10
+pysat_backend_count: 2
+solvers:
+  - exhaustive
+  - dpll
+  - pysat
+  - z3
+instances:
+  - {id: random-sat-n8-s1, kind: random_k_sat, num_vars: 8, num_clauses: 12, width: 3, seed: 1}
+  - {id: random-dense-n8-s5, kind: random_k_sat, num_vars: 8, num_clauses: 40, width: 3, seed: 5}
+  - {id: planted-n8-s4, kind: planted_k_sat, num_vars: 8, num_clauses: 24, width: 3, seed: 4}
+  - {id: pigeonhole-2, kind: pigeonhole, holes: 2}
+  - {id: pigeonhole-3, kind: pigeonhole, holes: 3}
+  - {id: chain-12, kind: implication_chain, length: 12}
+acceptance:
+  - Compare outcomes on identical formulas.
+  - Do not drop timeouts from the record.
+  - Solver-reported UNSAT is labeled solver-reported-unsat unless exhaustive enumeration also completed.
+non_claims:
+  - Agreement among solvers is not a proof certificate for large UNSAT instances.
+  - Faster practical solving is not an asymptotic classification.

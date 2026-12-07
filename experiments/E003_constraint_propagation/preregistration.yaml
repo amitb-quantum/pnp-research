@@ -1,0 +1,20 @@
+experiment_id: E003
+title: Constraint propagation
+solver_timeout_seconds: 10
+solvers:
+  - exhaustive
+  - dpll
+  - dpll_branch_only
+  - dpll_unit_only
+  - dpll_unit_and_pure
+instances:
+  - {id: chain-12, kind: implication_chain, length: 12}
+  - {id: resistant-sat, kind: propagation_resistant_sat}
+  - {id: resistant-unsat, kind: propagation_resistant_unsat}
+  - {id: contradictory-units, kind: contradictory_pair}
+  - {id: random-n8-s9, kind: random_k_sat, num_vars: 8, num_clauses: 28, width: 3, seed: 9}
+acceptance:
+  - Record operations for each propagation mode.
+  - UNKNOWN from a propagation-only mode stays UNKNOWN.
+non_claims:
+  - A reduction in node count on these instances does not show that propagation decides SAT.

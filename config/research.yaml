@@ -1,0 +1,9 @@
+project: pnp-research
+status: open-problem
+claims_p_equals_np: false
+claims_p_not_equals_np: false
+principal_investigator: Amit Brahmbhatt
+execution: local-wsl
+distro: Ubuntu-26.04
+conda_env: pnp-research
+python: "3.12"

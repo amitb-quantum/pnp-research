@@ -1,0 +1,25 @@
+experiment_id: E004
+title: Structural decomposition
+solver_timeout_seconds: 10
+disjoint_instance:
+  id: two-blocks
+  kind: disjoint_union
+  part_vars: 6
+  part_clauses: 16
+  seed: 11
+treewidth_vars: 8
+treewidth_clauses: 34
+treewidth_seeds: 8
+finite_treewidth_claim:
+  statement: >
+    Every formula produced by random_k_sat with n=8, m=34, width=3, and seed in
+    0..7 has primal-graph treewidth at most 2.
+  maximum: 2
+  domain: the eight listed seeds only
+acceptance:
+  - Report connected components of the disjoint union.
+  - Compute exact elimination width on each 8-vertex primal graph.
+  - Record whether the finite claim holds on that entire sample.
+non_claims:
+  - A bound on eight seeds is not a bound for every 3-CNF.
+  - Bounded treewidth tractability, where it holds, is a restricted-family statement.

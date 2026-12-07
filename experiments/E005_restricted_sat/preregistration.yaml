@@ -1,0 +1,14 @@
+experiment_id: E005
+title: Restricted SAT
+solver_timeout_seconds: 10
+agreement_vars: 10
+agreement_clauses: 24
+agreement_seeds: 10
+scaling_sizes: [20, 40, 80]
+acceptance:
+  - 2-SAT and Horn-SAT must agree with exhaustive search on the preregistered seeds.
+  - A ternary clause must be refused by the 2-SAT solver.
+  - Forward chaining without the Horn guard is not treated as a correct algorithm.
+non_claims:
+  - Polynomial scaling observations are not a general runtime proof.
+  - Membership of 2-SAT and Horn-SAT in P is a previously established theorem being reimplemented, not a new separation.

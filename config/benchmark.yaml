@@ -1,0 +1,11 @@
+campaign: initial
+preregistrations:
+  - experiments/E001_brute_force/preregistration.yaml
+  - experiments/E002_sat_baseline/preregistration.yaml
+  - experiments/E003_constraint_propagation/preregistration.yaml
+  - experiments/E004_structural_decomposition/preregistration.yaml
+  - experiments/E005_restricted_sat/preregistration.yaml
+  - experiments/E006_information_constraints/preregistration.yaml
+  - hypotheses/under_review/H002.yaml
+per_solver_timeout_seconds: 10
+campaign_timeout_seconds: 900

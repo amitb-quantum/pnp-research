@@ -1,0 +1,16 @@
+hypothesis_id: H002
+statement: >
+  Unit propagation together with pure-literal elimination decides every CNF
+  formula, returning SAT or UNSAT without branching.
+solver_timeout_seconds: 10
+instances:
+  - {id: resistant-unsat, kind: propagation_resistant_unsat}
+  - {id: resistant-sat, kind: propagation_resistant_sat}
+falsification_rule: >
+  The statement is falsified by any preregistered formula on which the
+  propagation-only procedure returns UNKNOWN while exhaustive search returns
+  SAT or UNSAT.
+selected: true
+non_claims:
+  - Falsifying this statement does not separate P from NP.
+  - It shows only that this particular restricted procedure is not a decision procedure for every CNF.

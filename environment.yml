@@ -1,0 +1,39 @@
+name: pnp-research
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools
+  - wheel
+  - numpy
+  - scipy
+  - sympy
+  - mpmath
+  - pandas
+  - networkx
+  - gmpy2
+  - matplotlib
+  - seaborn
+  - jupyterlab
+  - ipykernel
+  - pytest
+  - pytest-cov
+  - pytest-timeout
+  - hypothesis
+  - ruff
+  - mypy
+  - pyyaml
+  - pydantic
+  - rich
+  - tqdm
+  - psutil
+  - requests
+  - jsonschema
+  - joblib
+  - pip:
+      - z3-solver
+      - python-sat
+      - bitarray
+      - pycryptosat
+      - ortools
