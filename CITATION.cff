@@ -9,8 +9,8 @@ message: >-
   a resolution of P versus NP. The repository address is
   https://github.com/amitb-quantum/pnp-research.
 type: dataset
-title: "PNP Research Lab: An AI-Assisted Investigation into Computational Complexity"
-version: 1.0.0-research-closeout
+title: "Knowing When to Stop: An AI-Assisted Research Workflow on SAT, Lean, and P vs NP"
+version: 1.1.0-presentation
 authors:
   - family-names: Brahmbhatt
     given-names: Amit

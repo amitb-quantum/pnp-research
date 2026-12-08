@@ -1,32 +1,25 @@
-# PNP Research Lab
+# Knowing When to Stop: An AI-Assisted Research Workflow on SAT, Lean, and P vs NP
 
-### An AI-Assisted Investigation into Computational Complexity, Formal Verification, and the Limits of Efficient Solution Discovery
+**Status: dormant.** The campaign ended with a documented NO-GO decision. P versus NP is not resolved here, and no new mathematical result is claimed.
 
-**Research status: DORMANT — Research campaign concluded**
+## What this repository is
 
-**P versus NP remains unresolved. This repository does not claim a novel mathematical contribution.**
+This is a case study in running a disciplined, AI-assisted research workflow against a hard problem, and in deciding, on the evidence, to stop. P versus NP was the motivating question. The work narrowed to SAT witness verification and SAT backdoors.
 
-## Executive summary
+Every part of the workflow is in the tree:
 
-This repository documents an independent, AI-assisted investigation into one of the most fundamental questions in computer science: the relationship between efficient verification and efficient solution discovery.
+- **Preregistration.** Acceptance criteria were written before each run (`experiments/`) and their hashes are stored in the raw results.
+- **Independent checking.** Every solver answer is checked by a separate witness verifier. TIMEOUT and UNKNOWN are never recorded as UNSAT.
+- **Machine-checked proofs.** A Lean 4 and Mathlib verifier for CNF witnesses, with no `sorry`, no `admit` and no project axioms.
+- **Literature gates.** Each proposed direction was checked against published results before any new experiment.
+- **A claims ledger and a decision log.** Every claim is classified, and every decision is dated and justified, including the decision to stop.
 
-The project established a reproducible computational research environment, implemented Boolean satisfiability algorithms and independent witness verification, and developed machine-checked mathematical results using Lean 4 and Mathlib.
+## What was found
 
-Subsequent investigations examined SAT backdoors, structural tractability, parameterized complexity, and the computational cost of discovering mathematical structures that can make otherwise difficult problems easier to solve.
-
-The research campaign concluded with an evidence-based NO-GO decision. Several proposed directions were already addressed by established mathematical research, while the remaining question did not provide a sufficiently credible pathway toward an original contribution.
-
-Rather than presenting an unsupported breakthrough, this repository preserves the complete eligible research record: implementations, formal proofs, experimental evidence, literature assessments, falsified hypotheses, unresolved questions, and the reasoning behind the decision to stop.
-
-P versus NP remains unresolved. The contribution of this repository is transparency, reproducibility, and a documented case study in responsible AI-assisted mathematical research.
-
-## Principal findings
-
-- P versus NP is unresolved here. No novel mathematical contribution is claimed.
-- A machine-checked verifier accepts exactly the total, in-range, satisfying assignments.
-- `verifyWork_quadratic` is a source-level operation-count bound, `verifyWork ≤ (inputBits + 1)²`. It is not a Turing-machine theorem. Claim C020 remains unresolved.
-- Restricted hypotheses H002, H003, and H005 failed on finite formulas. Those failures are not a proof that P differs from NP.
-- The logarithmic strong unit-propagation promise problem was not given a new polynomial algorithm or a hardness theorem that applies to that class. The direction was closed. Phase 4 was not started.
+- **Verifier correctness (Lean).** `verify_iff_satisfies` proves the verifier accepts exactly the total, in-range, satisfying assignments.
+- **Operation count (Lean), with a stated gap.** `verifyWork_quadratic` proves that a hand-written cost function `verifyWork` is at most `(inputBits + 1)^2`. That cost function is defined separately from `verify`; no theorem yet ties it to the steps `verify` actually performs. It is also not a Turing-machine theorem (claim C020, unresolved). See [section H](#h-machine-checked-mathematical-results).
+- **Pipeline sanity checks.** H002, H003 and H005 were recorded as hypotheses and failed on small formulas. In hindsight they were sanity checks rather than research hypotheses: each is refuted by a textbook example or a counting argument. They are kept because they exercise the pipeline end to end. See [section G](#g-computational-experiments).
+- **The one candidate research question was closed.** Deciding SAT in polynomial time under the promise of a logarithmic-size strong unit-propagation backdoor is already in quasipolynomial time by Szeider's published bound. No route to a polynomial algorithm or to a matching lower bound was found, so the direction was closed and Phase 4 was not started. See [section J](#j-the-final-unresolved-question).
 
 ## Quick start
 
@@ -44,10 +37,9 @@ A later run of the campaign writes under `results/reproductions/<run-id>/` and d
 
 ## Contents
 
-- [Executive summary](#executive-summary)
-- [Principal findings](#principal-findings)
+- [What this repository is](#what-this-repository-is)
+- [What was found](#what-was-found)
 - [Quick start](#quick-start)
-- [Abstract](#abstract)
 - [A. Research motivation](#a-research-motivation)
 - [B. Understanding P versus NP](#b-understanding-p-versus-np)
 - [C. Research architecture](#c-research-architecture)
@@ -66,22 +58,6 @@ A later run of the campaign writes under `results/reproductions/<run-id>/` and d
 - [P. References](#p-references)
 - [Q. Author, citation, and contribution policy](#q-author-citation-and-contribution-policy)
 
-## Abstract
-
-The P versus NP problem asks whether every computational decision problem whose affirmative solutions can be efficiently verified can also be efficiently solved.
-
-This repository documents an independent AI-assisted investigation into that question, beginning with the relationship between mathematical verification, constrained search, and the computational accessibility of information.
-
-The project established a reproducible research environment integrating Python, Boolean satisfiability solvers, Z3, Lean 4, and Mathlib. It reproduced established results, implemented independent witness verification, machine-checked foundational mathematical properties, and investigated structural approaches to reducing computational search complexity.
-
-The investigation subsequently focused on SAT backdoors, parameterized complexity, and the distinction between the existence of a tractable mathematical structure and the computational cost of discovering that structure.
-
-Following a literature-based feasibility assessment, the research campaign was deliberately concluded. Several proposed directions substantially overlapped existing mathematical research, and the remaining narrowly defined question did not provide a sufficiently credible path toward a differentiated contribution.
-
-The project therefore represents a documented research process rather than a mathematical breakthrough.
-
-Its purpose is to make the methods, evidence, limitations, negative results, and scientific decisions available for independent inspection and reproduction.
-
 ## A. Research motivation
 
 The campaign began as a question about what extra computing power can and cannot change. A faster machine shortens the time taken by a fixed procedure. It does not, by itself, change the number of steps that procedure needs as the input grows. That growth rate is the complexity of the procedure. Replacing an exponential search by a polynomial one is a different kind of change from buying a faster processor. The laboratory was built to keep those two ideas apart.
@@ -89,8 +65,6 @@ The campaign began as a question about what extra computing power can and cannot
 The second distinction is between checking an answer and finding one. Many useful problems have a short certificate. Once someone supplies a proposed solution, a simple program can accept or reject it. The open question is whether a comparably simple program can find that certificate whenever one exists. Efficient verification does not, on present knowledge, imply efficient discovery.
 
 Cryptographic hashing is an illustration of the same asymmetry, not a theorem about P versus NP. Given a message, computing SHA-256 is easy. Given only the digest, finding a message that produces it is believed to be hard, and that belief is part of why hash functions are used. This repository does not claim that SHA-256 has been proved irreversible in the sense of computational complexity, and it does not treat a hash function as a separation of P from NP.
-
-A related distinction is between preserving information and being able to read it. A transformation can be invertible in principle while the inverse remains expensive to compute. Physics has its own conservation laws. Those laws do not establish that P equals NP, and this project does not use them as a proof.
 
 The observation that organized the later phases is narrower. A formula can possess a small piece of structure that would make the remaining problem easy, and that structure can still be costly to find. Existence of a useful decomposition is not an algorithm that discovers the decomposition.
 
@@ -156,7 +130,7 @@ PySAT (`python-sat`) supplies SAT solver backends. Z3 is used as an SMT solver t
 
 PyEDA 0.29.0 failed to compile. GCC 15 rejected a `qsort` callback type in its bundled Espresso sources. It is recorded in `optional-pip.txt` and is not required.
 
-An NVIDIA GeForce RTX 5090 was visible on the machine and was not used. This project is not GPU-accelerated. NumPy, SciPy, SymPy, NetworkX, and the other scientific packages in `environment.yml` support the Python environment. The SAT results do not depend on a numerical model.
+No GPU was used. NumPy, SciPy, SymPy, NetworkX, and the other scientific packages in `environment.yml` support the Python environment. The SAT results do not depend on a numerical model.
 
 ## E. Research methodology
 
@@ -203,7 +177,7 @@ The public commits, oldest first. These hashes are not the private research hash
 | `d9a1ea36894612dff0f6dcb2c398767bd4bf707c` | Publication preparation, after identifier sanitization |
 | `bf395de4b9bf9a8e20a67561c5aea306ae87bbd0` | Licenses, provenance, and non-destructive reproduction |
 
-These are the commit identifiers in this public history. They are not the identifiers of the private research repository. Sanitization changed the hashes. The private-to-public map is in [PUBLIC_RELEASE_PROVENANCE.md](PUBLIC_RELEASE_PROVENANCE.md). Raw JSON files under `results/raw/` still store the private `git_commit` value that was written when the campaign ran. That string is evidence, not a public commit.
+These are the commit identifiers in this public history. They are not the identifiers of the private research repository. Sanitization changed the hashes. The private-to-public map is in [docs/release/PUBLIC_RELEASE_PROVENANCE.md](docs/release/PUBLIC_RELEASE_PROVENANCE.md). Raw JSON files under `results/raw/` still store the private `git_commit` value that was written when the campaign ran. That string is evidence, not a public commit.
 
 ## G. Computational experiments
 
@@ -213,13 +187,15 @@ The original campaign suite was 25 tests. Three later tests check that a reprodu
 
 The original campaign recorded `campaign_seconds` 0.535 and `peak_rss_mb` 65.402 in [results/processed/campaign_summary.json](results/processed/campaign_summary.json). Those two numbers are the wall time and the peak resident set of that one-worker process while it executed the preregistered E001–E006 instances and the H002 check. They are not the duration of the literature review, the Lean development, or the project as a whole. Individual result files record a lower peak at the moment each file was written. The campaign summary is the figure to cite for the whole baseline process.
 
-Three restricted hypotheses failed on finite formulas. The failures are local.
+### Pipeline sanity checks: H002, H003, H005
+
+Three statements were preregistered as hypotheses and failed on finite formulas. They should be read as sanity checks of the pipeline, not as research hypotheses. Each is refuted by an example from an introductory SAT course or by a counting argument, and none was a plausible open claim. Their value is that each one ran the full path once: preregistration, generator, solver, independent verifier, raw JSON, counterexample note, and claims-ledger entry. The records below are unchanged from the campaign.
 
 H002, preregistered in [hypotheses/under_review/H002.yaml](hypotheses/under_review/H002.yaml), states: "Unit propagation together with pure-literal elimination decides every CNF formula, returning SAT or UNSAT without branching." Its falsification criterion is: "The statement is falsified by any preregistered formula on which the propagation-only procedure returns UNKNOWN while exhaustive search returns SAT or UNSAT." The same preregistration says that falsifying the statement does not separate P from NP, and that the failure shows only that this restricted procedure is not a decision procedure for every CNF.
 
 The falsifying formula is the four clauses \((x \lor y)\), \((\lnot x \lor y)\), \((x \lor \lnot y)\), \((\lnot x \lor \lnot y)\). Exhaustive search returns UNSAT. The formula is a 2-CNF, and the 2-SAT procedure also returns UNSAT. Unit propagation returns UNKNOWN because there is no unit clause. That outcome is incompleteness of the propagation procedure: it fails to decide a formula that 2-SAT decides in polynomial time. It is not evidence that the formula is computationally hard, and it does not separate P from NP. Notes: [proofs/counterexamples/H002_propagation.md](proofs/counterexamples/H002_propagation.md).
 
-H003 concerned primal-graph treewidth. The recorded formulas have primal graph treewidths 7, 6, 7, 7, 6, 7, 7, and 7. The finite measurement does not support the restricted claim that was preregistered. It is not a treewidth lower bound for SAT. Notes: [proofs/counterexamples/H003_treewidth.md](proofs/counterexamples/H003_treewidth.md).
+H003 claimed that eight random 3-CNFs with 8 variables and 34 clauses have primal-graph treewidth at most 2. Each 3-clause adds a triangle to the primal graph, and 34 triangles on 8 vertices give a graph close to complete, whose treewidth is close to 7. The recorded widths were 7, 6, 7, 7, 6, 7, 7, and 7, as that count predicts. It is not a treewidth lower bound for SAT. Notes: [proofs/counterexamples/H003_treewidth.md](proofs/counterexamples/H003_treewidth.md).
 
 H005 concerned unguarded Horn chaining. On \((x \lor y) \land (\lnot x)\), the unguarded procedure returned UNSAT while exhaustive search returned SAT. The bug is in that procedure, which may treat a non-Horn clause as if the Horn rule still applied. It is not a hardness result. Notes: [proofs/counterexamples/H005_horn_guard.md](proofs/counterexamples/H005_horn_guard.md).
 
@@ -227,7 +203,8 @@ H005 concerned unguarded Horn chaining. On \((x \lor y) \land (\lnot x)\), the u
 
 The Lean development is a witness checker and a cost accounting for that checker. Boolean formulas in the cost model are a declared variable count plus a list of clauses. A literal is a zero-based index and a polarity. Lookup walks the assignment from the front:
 
-```35:39:formal/PNPFormal/PNPFormal/Verifier.lean
+```lean
+-- formal/PNPFormal/PNPFormal/Verifier.lean
 def lookup : List Bool → Nat → Option Bool
   | [], _ => none
   | bit :: _, 0 => some bit
@@ -236,7 +213,8 @@ def lookup : List Bool → Nat → Option Bool
 
 The verifier accepts only a total, in-range, satisfying assignment:
 
-```142:147:formal/PNPFormal/PNPFormal/Verifier.lean
+```lean
+-- formal/PNPFormal/PNPFormal/Verifier.lean
 theorem verify_iff_satisfies (formula : CNF) (assign : List Bool) :
     verify formula assign = true ↔
       assign.length = formula.numVars ∧
@@ -251,12 +229,16 @@ Work is counted in an explicit source-level model. `binDigits n` is `n.log2 + 1`
 
 The proved inequality is:
 
-```111:112:formal/PNPFormal/PNPFormal/Cost.lean
+```lean
+-- formal/PNPFormal/PNPFormal/Cost.lean
 theorem verifyWork_quadratic (formula : CNF) (assign : List Bool) :
     verifyWork formula assign ≤ (inputBits formula assign + 1) ^ 2 := by
 ```
 
-**The quadratic bound is a machine-checked source-level operation count. It is not a completed formal proof of polynomial-time Turing-machine computation.**
+**What this theorem does and does not establish.** It is a machine-checked inequality between two functions defined in `Cost.lean`: `verifyWork` and `inputBits`. Two gaps separate it from a running-time theorem for the verifier.
+
+1. **`verifyWork` is not derived from `verify`.** `Cost.lean` never refers to `verify`. `verifyWork` is a separate, hand-written count of the work the verifier is intended to do. No theorem shows that it matches, or bounds, the steps `verify` and `lookup` actually take. Closing this gap would mean instrumenting `verify` so that it returns its own step count, or a simulation proof that relates the two, and then proving the bound for that count. Until then, the bound depends on `verifyWork` being a faithful model, which is checked only by reading the two definitions side by side.
+2. **It is not a Turing-machine theorem.** See C020 below.
 
 Claim C020, a `TM2ComputableInPolyTime` theorem for this verifier, remains unresolved. Mathlib's predicate needs a Turing-machine program, a tape encoding, and a step-count proof. The documented Mathlib example of that predicate is the identity. This project did not build that program. Decision D016 records the distinction.
 
@@ -353,10 +335,10 @@ Manifests for the recorded experiments are the JSON files in `results/manifests/
 ├── LICENSE
 ├── LICENSING.md
 ├── PROJECT_CLOSEOUT.md
-├── PUBLIC_RELEASE_PROVENANCE.md
 ├── RESEARCH_CHARTER.md
 ├── RESEARCH_STATUS.md
 ├── config/
+├── docs/release/         # publication provenance and release audits
 ├── experiments/          # preregistrations E001–E006
 ├── formal/PNPFormal/     # Lean 4 project
 ├── hypotheses/
@@ -396,13 +378,13 @@ Grok, operating through Cursor, implemented the research environment, wrote and 
 
 ChatGPT contributed research strategy, methodological guidance, mathematical discussion, prompt design, literature assessment, and interpretation of results that the principal investigator then accepted or rejected.
 
-No record in this repository shows that another AI system independently reviewed the tree. Agreement between AI systems is not mathematical correctness. A Lean proof is a check of the statement that was typed. A pytest run is a check of the tests that were written. Neither one is a peer review.
+In December 2026, Claude (Anthropic) reviewed the public tree at the principal investigator's request and revised its presentation: this README's framing, the explicit statement of the `verifyWork` gap, the sanity-check labels, and the location of the release records (decision D024). No research conclusion, experiment, result file or proof changed. That review is one more AI reading, not an independent mathematical review. Agreement between AI systems is not mathematical correctness. A Lean proof is a check of the statement that was typed. A pytest run is a check of the tests that were written. Neither one is a peer review.
 
 This research has not been independently peer reviewed.
 
 ## O. Limitations
 
-P versus NP is unresolved here. No novel mathematical contribution is claimed. The experiments cover small, synthetic formulas. Some papers, including the 2026 Gaspers–Szeider survey, were not obtained in full. There is no completed Turing-machine complexity theorem for the verifier. There is no external mathematical peer review. The falsified hypotheses are restricted counterexamples, not a general lower bound. The measured runtimes are not asymptotic evidence.
+P versus NP is unresolved here. No novel mathematical contribution is claimed. The experiments cover small, synthetic formulas. Some papers, including the 2026 Gaspers–Szeider survey, were not obtained in full. The cost function `verifyWork` is not formally tied to the steps `verify` performs, and there is no Turing-machine complexity theorem for the verifier. There is no external mathematical peer review. The falsified hypotheses H002, H003 and H005 are pipeline sanity checks, not research findings and not lower bounds. The measured runtimes are not asymptotic evidence.
 
 ## P. References
 

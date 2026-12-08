@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0-presentation
+
+- Reframed the README around the research workflow and the decision to stop, with P versus NP as the motivating question. Replaced the executive summary, principal findings and abstract with two short sections.
+- Stated in the README, the claims ledger (C019) and the `Cost.lean` docstrings that `verifyWork` is defined independently of `verify`, so `verifyWork_quadratic` is not by itself a running-time theorem for the verifier. Corrected the `encClauses` docstring, which described one bit per literal index instead of its binary length.
+- Relabelled H002, H003 and H005 as pipeline sanity checks. Their records are unchanged.
+- Moved the four publication and provenance reports to `docs/release/` with an index.
+- Recorded the change as decision D024. No experiment, result file, proof or research conclusion changed.
+
 ## 1.0.0-research-closeout
 
 - Replaced the README executive summary with the reviewed public wording.
