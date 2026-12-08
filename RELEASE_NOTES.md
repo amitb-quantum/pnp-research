@@ -1,8 +1,8 @@
 # PNP Research Lab — Computational Complexity Research Campaign Closeout
 
-Proposed tag: `v1.0.0-research-closeout`
+Tag: `v1.0.0-research-closeout`
 
-This tag is proposed. It has not been published to GitHub.
+The research closeout date is 2026-12-07. No public release date is assigned. The repository address is https://github.com/amitb-quantum/pnp-research.
 
 The campaign started from a distinction between a faster computer and a cheaper algorithm, and from the gap between checking a solution and finding one. It became a bounded computational investigation of Boolean satisfiability, witness verification, and SAT backdoors.
 

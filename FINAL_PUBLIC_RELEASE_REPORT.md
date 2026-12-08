@@ -14,7 +14,7 @@ The principal investigator approved `213222756+amitb-quantum@users.noreply.githu
 
 The public GitHub API for `amitb-quantum` returns numeric id `213222756` and creation date `2025-05-24`. That date is after 18 July 2017, so GitHub's published noreply form is `ID+username@users.noreply.github.com`. The approved string matches that form and the account id.
 
-Remaining limitation: the authenticated token does not have the `user` scope, so GitHub's email API did not return the noreply address as a stored account email. The match is the published formula plus the public account id, confirmed by the principal investigator's explicit approval. The account `amitb-quantum` is authenticated. Queried as that account, `amitb-quantum/pnp-research` returns HTTP 404. The name is available. The repository was not created.
+Remaining limitation: the authenticated token does not have the `user` scope, so GitHub's email API did not return the noreply address as a stored account email. The match is the published formula plus the public account id, confirmed by the principal investigator's explicit approval. The account `amitb-quantum` is authenticated. The repository address is `https://github.com/amitb-quantum/pnp-research`. No public release date is assigned. This candidate has not been pushed.
 
 ## Final public candidate HEAD
 
@@ -55,13 +55,27 @@ All 8 files in `results/raw/` match the private repository by SHA-256. `results/
 
 `bash scripts/verify_proofs.sh` completed the build. The axiom file did not change. `verify_iff_satisfies` and `verifyWork_quadratic` depend on `propext` and `Quot.sound`. The Lean sources contain no `sorry` and no `admit`. Claim C020 remains unresolved. The quadratic theorem remains a source-level operation count.
 
+## Editorial corrections after clearance
+
+Present-tense claims that a logarithmic strong unit-propagation backdoor plus a polynomial-time finder implies P = NP now state the missing condition: the family must be NP-hard, and a restricted promise class alone does not establish the conclusion. The wording matches the counting already recorded for Hemaspaandra and Narváez, Theorems 3.5 and 3.6 in the inspected arXiv HTML. No new theorem was added.
+
+The NP definition in the README now states polynomially bounded certificate length, deterministic polynomial-time verification, soundness for no-instances, and completeness for yes-instances. The H003 figures 7, 6, 7, 7, 6, 7, 7, 7 are named as primal graph treewidths, matching `results/raw/E004.json` and `proofs/counterexamples/H003_treewidth.md`. The H002 paragraph quotes the preregistered statement and falsification rule and separates incompleteness of unit propagation from computational hardness. The `inputBits` sentence now follows `encLits` in `Cost.lean`: `binDigits` of each index plus a sign bit. The Lean file was not edited.
+
+The enumeration off the promise is no longer described as rejecting every satisfiable formula that lacks a small strong unit-propagation backdoor. A weak backdoor or one successful branch may still return a model. The Dilkina examples show that the promise can fail. They do not show universal rejection.
+
+The certificate definitions support one further elementary consequence, and it is included as such. A polynomial-time many-one reduction from unrestricted SAT that preserves the promise, yes-instances into the yes set and no-instances into the no set, would put SAT in coNP and therefore yield NP = coNP, in addition to the already recorded quasipolynomial consequence. No such reduction is claimed, and the observation is not presented as a new theorem.
+
+The replacement executive-summary paragraph was identified only by its opening and closing phrases. The full paragraph was not present in the correction instructions, so the existing executive summary was left unchanged rather than rewritten from those endpoints.
+
+Release-status sentences that said the GitHub repository had not been created were replaced by the repository address, with the closeout date kept distinct from an unassigned public release date. No DOI was added.
+
 ## README
 
-About 6,460 words. Relative links resolve. The opening states that P versus NP is unresolved and that no novel mathematical contribution is claimed.
+Relative links are rechecked with this correction commit. The opening states that P versus NP is unresolved and that no novel mathematical contribution is claimed.
 
 ## Repository name availability
 
-`https://github.com/amitb-quantum/pnp-research` is not an existing repository for the authenticated `amitb-quantum` account. `CITATION.cff` records that intended URL. It has no DOI and no public release date. The research closeout date remains 2026-12-07.
+The repository address recorded in `CITATION.cff` is `https://github.com/amitb-quantum/pnp-research`. It has no DOI and no public release date. The research closeout date remains 2026-12-07.
 
 ## Licenses
 

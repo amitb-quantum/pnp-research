@@ -6,8 +6,8 @@ message: >-
   Original code is MIT. Original documentation and named research
   artifacts are CC BY 4.0. See LICENSING.md. This file records a dormant
   investigation. It is not a peer-reviewed paper and it does not claim
-  a resolution of P versus NP. The intended repository has not
-  been created. No public release date is assigned.
+  a resolution of P versus NP. The repository address is
+  https://github.com/amitb-quantum/pnp-research.
 type: dataset
 title: "PNP Research Lab: An AI-Assisted Investigation into Computational Complexity"
 version: 1.0.0-research-closeout
