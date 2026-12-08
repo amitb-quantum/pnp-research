@@ -8,11 +8,7 @@ mkdir -p reproducibility
 {
   echo "timestamp_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "distro=${WSL_DISTRO_NAME:-unset}"
-  echo "user=$(whoami)"
-  echo "host=$(hostname)"
   echo "nproc=$(nproc)"
-  free -h
-  df -h "$HOME"
   echo "--- compilers ---"
   gcc --version | head -n 1
   if command -v clang >/dev/null 2>&1; then clang --version | head -n 1; else echo "clang=absent"; fi
@@ -20,8 +16,12 @@ mkdir -p reproducibility
   echo "--- lean ---"
   if command -v elan >/dev/null 2>&1; then elan --version; elan toolchain list || true; else echo "elan=absent"; fi
   echo "global_lean_default_was_not_changed=true"
-  echo "--- gpu (documentation only; no workload) ---"
-  if command -v nvidia-smi >/dev/null 2>&1; then nvidia-smi -L; else echo "nvidia-smi=absent"; fi
+  echo "--- gpu name only; no workload and no device identifier ---"
+  if command -v nvidia-smi >/dev/null 2>&1; then
+    nvidia-smi --query-gpu=name --format=csv,noheader
+  else
+    echo "nvidia-smi=absent"
+  fi
 } > reproducibility/system_info.txt
 
 conda run -n pnp-research python - << 'PY'

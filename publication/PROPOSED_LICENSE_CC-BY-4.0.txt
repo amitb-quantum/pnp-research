@@ -1,0 +1,19 @@
+Proposed only. Not applied. Requires principal investigator approval.
+This text is offered for original research documentation. It does not cover
+third-party papers, textbooks, Mathlib, or software under other licenses.
+
+Creative Commons Attribution 4.0 International
+
+Proposed copyright notice: Copyright (c) 2026 Amit Brahmbhatt.
+
+The legal text is the Creative Commons license at
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+A reader may share and adapt the original documentation if they give
+appropriate credit, provide a link to the license, and indicate if changes
+were made. No additional restrictions may be applied beyond those in the
+license.
+
+The full legal code was not copied into this repository. If the principal
+investigator adopts this proposal, the public repository should link to that
+legal code and name the documentation it covers.

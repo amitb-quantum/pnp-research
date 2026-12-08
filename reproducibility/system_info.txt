@@ -1,21 +1,14 @@
 timestamp_utc=2026-12-07T05:47:26Z
 distro=Ubuntu-26.04
-user=omitted
-host=omitted
 nproc=24
-               total        used        free      shared  buff/cache   available
-Mem:            19Gi       2.1Gi        15Gi        34Mi       2.0Gi        17Gi
-Swap:           16Gi        76Ki        15Gi
-Filesystem      Size  Used Avail Use% Mounted on
-omitted-device       1007G  370G  587G  39% /
---- compilers ---
-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+mem_total=19Gi
+gcc=Ubuntu 15.2.0
 clang=absent
-git version 2.53.0
---- lean ---
-elan 4.2.4 (227caca13 2026-08-25)
-leanprover/lean4:v4.30.0
-leanprover/lean4:v4.34.0-rc2
+git=2.53.0
+elan=4.2.4
+lean_toolchains=leanprover/lean4:v4.30.0, leanprover/lean4:v4.34.0-rc2
+project_lean_pin=leanprover/lean4:v4.30.0
 global_lean_default_was_not_changed=true
---- gpu (documentation only; no workload) ---
-GPU 0: NVIDIA GeForce RTX 5090 (UUID: omitted)
+gpu_name=NVIDIA GeForce RTX 5090
+gpu_used_in_campaign=false
+publication_note=The working copy of this file no longer records a local username, hostname, filesystem device, or GPU UUID. Those fields remain in the historical blob introduced with the campaign record. History was not rewritten during publication preparation.

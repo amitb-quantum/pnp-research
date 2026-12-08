@@ -22,4 +22,4 @@ Phase 2 began from `5ec26e633262a62cdbc81b6b622c5c826de19977`. Both objects are 
 
 P versus NP is open in this repository.
 
-No novel mathematical contribution is claimed. The falsified hypotheses are failures of restricted procedures. The Lean theorems check a verifier and an operation count. The Phase 3 and Phase 3B statements are theorems that were read, or substitutions into those theorems. They are not a separation or a collapse. Reopening requires a new decision-log entry and the conditions in `PROJECT_CLOSEOUT.md`.
+No novel mathematical contribution is claimed. The falsified hypotheses are failures of restricted procedures. The Lean theorems check a verifier and an operation count. The Phase 3 and Phase 3B statements are theorems that were read, or substitutions into those theorems. They are not a separation or a collapse. Reopening requires a new decision-log entry and the conditions in `PROJECT_CLOSEOUT.md`. Decision D021 prepares a local publication candidate and does not reopen the campaign.

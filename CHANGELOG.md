@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Prepared a public-facing README, citation file, contribution note, and third-party notice. Research status is unchanged: dormant, NO-GO.
+- Stopped the environment recorder from writing a local username, hostname, or GPU identifier. Older commits still contain the original record.
+- Did not create a remote, apply a license, or start Phase 4.
+
 ## 0.5.0
 
 - Closed the campaign. Status is DORMANT — AVAILABLE FOR FUTURE RESEARCH. The closeout record is `PROJECT_CLOSEOUT.md`.

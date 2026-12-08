@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: >-
+  If you use this research record, cite it using the metadata below.
+  This file records a dormant investigation. It is not a peer-reviewed
+  paper and it does not claim a resolution of P versus NP.
+type: dataset
+title: "PNP Research Lab: An AI-Assisted Investigation into Computational Complexity"
+version: 0.5.0
+date-released: 2026-12-07
+authors:
+  - family-names: Brahmbhatt
+    given-names: Amit
+    affiliation: Quantum Clarity LLC
+abstract: >-
+  A reproducible record of an independent AI-assisted investigation into
+  P versus NP, SAT witness verification, machine-checked operation counts,
+  and SAT backdoors. The campaign closed with a NO-GO. P versus NP remains
+  unresolved, and no novel mathematical contribution is claimed.
+keywords:
+  - P versus NP
+  - computational complexity
+  - Boolean satisfiability
+  - formal verification
+  - reproducible research
+  - negative results
