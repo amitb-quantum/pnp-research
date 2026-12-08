@@ -183,14 +183,15 @@ The public commits, oldest first. These hashes are not the private research hash
 
 | Commit | Role |
 |---|---|
-| `6e273fd8bff5fef35ade269b04627a7fb79ea2b7` | Workspace and campaign code |
-| `d240618db943d46d75ec50939424c3019a10dc7f` | Campaign results |
-| `f28c3a37c16ff567e65a3feccda9ffbd29ccdbe5` | Phase 2 Lean verifier |
-| `093e105b1078f419886869ee94eb80054d75c73f` | Phase 3 structural review |
-| `b5c64716e05b5a7021ca6fe72394e46fa61ac618` | Phase 3B feasibility |
-| `f657fb1a86cf01f59abe98849e50a7bb39e2f369` | Closeout |
-| `5d9648566f05431b038a07606a16fe6fac8b75e0` | Restore the claims-ledger heading |
-| `501569708645759352429af7f82f37467b6b31e7` | Publication preparation, after identifier sanitization |
+| `ac44d6b9e3cee36348ace8cf3ac4969552b6c01e` | Workspace and campaign code |
+| `82563db422c5c25dad718c379c38811961608114` | Campaign results |
+| `36a69961d2673fe954a137375fc9381147b2793c` | Phase 2 Lean verifier |
+| `75640a5395f68a48b39575c96d2dc0993cfabe40` | Phase 3 structural review |
+| `b0d7e853ad0219a7cc5d5365c13481d9bdf21b16` | Phase 3B feasibility |
+| `50f1e03004c99a1abf96cb79f22201e76c615274` | Closeout |
+| `7422a68f6ae96e7068166ac473c0cdef9094576b` | Restore the claims-ledger heading |
+| `d9a1ea36894612dff0f6dcb2c398767bd4bf707c` | Publication preparation, after identifier sanitization |
+| `bf395de4b9bf9a8e20a67561c5aea306ae87bbd0` | Licenses, provenance, and non-destructive reproduction |
 
 These are the commit identifiers in this public history. They are not the identifiers of the private research repository. Sanitization changed the hashes. The private-to-public map is in [PUBLIC_RELEASE_PROVENANCE.md](PUBLIC_RELEASE_PROVENANCE.md). Raw JSON files under `results/raw/` still store the private `git_commit` value that was written when the campaign ran. That string is evidence, not a public commit.
 
@@ -198,7 +199,7 @@ These are the commit identifiers in this public history. They are not the identi
 
 The Phase 1 baseline compared exhaustive search, a DPLL implementation with unit propagation and pure-literal elimination, and the solvers named in section D. Restricted solvers cover 2-SAT, by an implication graph and strongly connected components, and Horn-SAT, by forward chaining. Structural helpers compute a primal graph, connected components, and exact treewidth on the small instances used here. Generators produce random k-SAT, planted k-SAT, pigeonhole formulas, implication chains, random Horn formulas, and the hand-specified counterexamples. Each experiment has a preregistration under `experiments/` and a raw JSON file under `results/raw/`, with a matching manifest under `results/manifests/`.
 
-The regression suite is 25 tests. During publication preparation, on the original Conda environment, `python -m pytest` reported `25 passed in 0.32s`. That timing is the test run, not the research campaign.
+The original campaign suite was 25 tests. Three later tests check that a reproduction does not overwrite `results/raw/`. During the clearance run, on the original Conda environment, `python -m pytest` reported `28 passed in 0.26s`. That timing is the test run, not the research campaign.
 
 The original campaign recorded `campaign_seconds` 0.535 and `peak_rss_mb` 65.402 in [results/processed/campaign_summary.json](results/processed/campaign_summary.json). Those two numbers are the wall time and the peak resident set of that one-worker process while it executed the preregistered E001–E006 instances and the H002 check. They are not the duration of the literature review, the Lean development, or the project as a whole. Individual result files record a lower peak at the moment each file was written. The campaign summary is the figure to cite for the whole baseline process.
 
@@ -311,7 +312,7 @@ conda activate pnp-research
 python -m pytest
 ```
 
-The expected result is 25 passed tests. Elapsed time depends on the machine. The publication check on the original environment reported 0.32 seconds.
+The expected result is 28 passed tests. Elapsed time depends on the machine. The clearance run on the original environment reported 0.26 seconds.
 
 `make test` is the same pytest invocation through `conda run`, provided Miniforge is at `$HOME/miniforge3`. `make lint` runs Ruff and mypy. Those linters were not re-run as part of the publication gate.
 
@@ -430,7 +431,7 @@ Quantum Clarity LLC
 
 Professional website: [https://www.amit-brahmbhatt.dev/](https://www.amit-brahmbhatt.dev/).
 
-To cite the research record, use [CITATION.cff](CITATION.cff). The research closeout date is 2026-12-07. The public release date is not assigned until a remote repository is published. There is no DOI, no ORCID in this file, and no claim of peer review or of a journal venue. The citation file does not name a GitHub URL, because two authenticated accounts exist and this record does not choose between them.
+To cite the research record, use [CITATION.cff](CITATION.cff). The research closeout date is 2026-12-07. The intended repository is [https://github.com/amitb-quantum/pnp-research](https://github.com/amitb-quantum/pnp-research). It has not been created, and no public release date is assigned. There is no DOI, no ORCID in this file, and no claim of peer review or of a journal venue.
 
 Corrections, reproducibility reports, mathematical criticism, and identification of overlooked prior art are welcome as issues or as mail to the author once a public contact channel is chosen. The useful corrections are factual: a missed theorem, a broken reproduction step, an over-wide claim.
 

@@ -4,9 +4,9 @@
 
 Updated at closeout, 2026-12-07. The SAT-backdoor direction is closed. The record is `PROJECT_CLOSEOUT.md`.
 
-Code commit for the campaign, in this public history: `6e273fd8bff5fef35ade269b04627a7fb79ea2b7`.
+Code commit for the campaign, in this public history: `ac44d6b9e3cee36348ace8cf3ac4969552b6c01e`.
 The `git_commit` field inside `results/raw/` still stores the private commit id written at campaign time. That private id is not an object in this repository. See `PUBLIC_RELEASE_PROVENANCE.md`. Some result files append `-DIRTY` because result files appeared during the run, not because the solvers were edited.
-Phase 2 began from `d240618db943d46d75ec50939424c3019a10dc7f`. Both objects are commits.
+Phase 2 began from `82563db422c5c25dad718c379c38811961608114`. Both objects are commits.
 
 | Milestone | Status | Note |
 |---|---|---|

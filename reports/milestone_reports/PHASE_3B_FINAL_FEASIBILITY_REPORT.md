@@ -1,6 +1,6 @@
 # Phase 3B final feasibility report
 
-Date: 2026-12-07. Commit under review: the Phase 3 commit `093e105b1078f419886869ee94eb80054d75c73f`, plus the Phase 3B notes made after it. Phase 4 is not started. Claim C020 is unchanged and remains deferred.
+Date: 2026-12-07. Commit under review: the Phase 3 commit `75640a5395f68a48b39575c96d2dc0993cfabe40`, plus the Phase 3B notes made after it. Phase 4 is not started. Claim C020 is unchanged and remains deferred.
 
 ## Decision
 

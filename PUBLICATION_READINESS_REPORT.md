@@ -1,5 +1,9 @@
 # Publication readiness report
 
+This file is the earlier preparation audit. The clearance decision is in `FINAL_PUBLIC_RELEASE_REPORT.md`.
+
+
+
 Date: 2026-12-07. Scope: local publication preparation. The research campaign remains closed. No remote was created and nothing was pushed.
 
 ## Executive summary
@@ -137,7 +141,7 @@ Until those four decisions are recorded, do not push.
 
 ## Final Git status
 
-At the time this report was written, the publication files were uncommitted local changes on `master`, parent `5d9648566f05431b038a07606a16fe6fac8b75e0`. There was no remote. The publication commit is the next local commit and is not itself one of the seven research commits.
+At the time this report was written, the publication files were uncommitted local changes on `master`, parent `7422a68f6ae96e7068166ac473c0cdef9094576b`. There was no remote. The publication commit is the next local commit and is not itself one of the seven research commits.
 
 ## Proposed release commit
 

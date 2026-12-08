@@ -6,8 +6,8 @@ message: >-
   Original code is MIT. Original documentation and named research
   artifacts are CC BY 4.0. See LICENSING.md. This file records a dormant
   investigation. It is not a peer-reviewed paper and it does not claim
-  a resolution of P versus NP. No repository URL is set until the
-  GitHub account for publication is selected.
+  a resolution of P versus NP. The intended repository has not
+  been created. No public release date is assigned.
 type: dataset
 title: "PNP Research Lab: An AI-Assisted Investigation into Computational Complexity"
 version: 1.0.0-research-closeout
@@ -22,6 +22,7 @@ abstract: >-
   and SAT backdoors. The campaign closed with a NO-GO. P versus NP remains
   unresolved, and no novel mathematical contribution is claimed.
   Research closeout date: 2026-12-07. Public release date: not assigned.
+repository-code: https://github.com/amitb-quantum/pnp-research
 keywords:
   - P versus NP
   - computational complexity
