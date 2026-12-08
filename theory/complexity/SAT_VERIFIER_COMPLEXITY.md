@@ -1,6 +1,6 @@
 # Cost of the SAT witness verifier
 
-This note states the cost model used by `PNPFormal.verifyWork` and the theorem that was machine-checked. It is a source-level operation count. It is not a Turing-machine theorem.
+This note states the cost model used by `PNPFormal.verifyWork`, the step-counted verifier in `Steps.lean` that connects that model to `verify`, and the theorems that were machine-checked. None of them is a Turing-machine theorem.
 
 ## What is being bounded
 
@@ -47,7 +47,29 @@ For each literal, `workLits` charges:
 
 Each clause adds one step on top of its literals. The formula adds the assignment length and the header once more, for the length check.
 
-`verifyWork` always charges the full scan. An implementation that returns at the first true literal, including `verification_steps` in the Python package, performs at most this much work on the same charging scheme only as an informal comparison. That comparison is not a second Lean theorem.
+`verifyWork` always charges the full scan. Until decision D025 the claim that an early-exit implementation does at most this much work was only an informal comparison. It is now a Lean theorem for the Lean verifier; see the next section. The Python `verification_steps` remains an informal comparison.
+
+## The step-counted verifier
+
+`verifyWork` is defined separately from `verify`, so `verifyWork_quadratic` alone does not bound the work `verify` does. `Steps.lean` adds a step-counted copy. Each function with a `C` suffix mirrors one function of `Verifier.lean`: same recursion, same short-circuiting `&&` and `any`, same early exit. It returns the original's result with a step count. Charges:
+
+- `lookupC`: one step per call, including the call that returns;
+- `sizedC`: one step per assignment cell for the length, plus `binDigits numVars` for the comparison;
+- `literalInRangeC`: `binDigits` of the index plus `binDigits numVars`;
+- `evalLiteralC`: the lookup's steps plus one polarity step;
+- `clausesInRangeC` and `clausesSatisfiedC`: one step per clause visited.
+
+Proved:
+
+```text
+(verifyC formula assign).1 = verify formula assign                                  -- verifyC_result
+(verifyC formula assign).2 ≤ verifyWork formula assign + formula.clauses.length    -- verifyC_steps_le_verifyWork
+(verifyC formula assign).2 ≤ (inputBits formula assign + 2) ^ 2                    -- verifyC_steps_quadratic
+```
+
+The `+ clauses.length` term exists because both passes visit each clause, while `verifyWork` charges one separator per clause. The quadratic bound follows from `verifyWork_quadratic` and `clauses.length ≤ encClauses ≤ inputBits`.
+
+The first theorem fixes what the counted program computes. It does not by itself fix what it charges: a step count in Lean is a definition. Faithfulness of the charges is checked by reading each `C` function against its original, which is local and mechanical, where previously `verifyWork` had to be compared with the whole verifier at once.
 
 ## Arithmetic and memory
 
@@ -60,6 +82,9 @@ Memory is the list walk. A RAM model in which an index of bit length `O(log N)` 
 | Claim | Status |
 |---|---|
 | `verifyWork ≤ (inputBits + 1)^2` for the functions defined above | Machine-checked. Axioms printed: `propext`, `Quot.sound` |
+| `verifyC` returns exactly `verify` | Machine-checked. Axioms printed: `propext` |
+| Steps of `verifyC` ≤ `verifyWork + clauses.length` ≤ `(inputBits + 2)^2` | Machine-checked. Axioms printed: `propext`, `Quot.sound` |
+| The charges of each `C` function match the operations of its original | By inspection of `Steps.lean` |
 | The same bound interpreted as the number of Lean kernel reductions | Not claimed |
 | `TM2ComputableInPolyTime` for this verifier | Not proved |
 
@@ -71,4 +96,4 @@ Mathlib's `TM2ComputableInPolyTime`, in `Mathlib.Computability.TuringMachine.Com
 
 This phase did not construct a TM2 program for `verify`, did not define a tape alphabet for CNF plus an assignment, and did not prove that a machine implements the list walk. Those three obligations are independent of the quadratic inequality above. Importing the Mathlib definition would not discharge them. The identity machine does not encode a formula.
 
-So `verifyWork_quadratic` stays a source-level polynomial bound in an explicit sequential bit-cost model. A formal polynomial-time Turing-machine result for this verifier is unresolved.
+So `verifyWork_quadratic` and `verifyC_steps_quadratic` stay polynomial bounds in an explicit sequential bit-cost model. A formal polynomial-time Turing-machine result for this verifier is unresolved.

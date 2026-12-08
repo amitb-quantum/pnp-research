@@ -10,7 +10,7 @@ message: >-
   https://github.com/amitb-quantum/pnp-research.
 type: dataset
 title: "Knowing When to Stop: An AI-Assisted Research Workflow on SAT, Lean, and P vs NP"
-version: 1.1.0-presentation
+version: 1.2.0-step-count
 authors:
   - family-names: Brahmbhatt
     given-names: Amit

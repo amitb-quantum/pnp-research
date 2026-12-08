@@ -1,6 +1,7 @@
 import PNPFormal.Boolean
 import PNPFormal.Verifier
 import PNPFormal.Cost
+import PNPFormal.Steps
 
 #print axioms PNPFormal.empty_clause_unsat
 #print axioms PNPFormal.contradictory_units_unsat
@@ -17,3 +18,6 @@ import PNPFormal.Cost
 #print axioms PNPFormal.unit_positive_wrong_bit_example
 #print axioms PNPFormal.verifyWork_quadratic
 #print axioms PNPFormal.inputBits_pos
+#print axioms PNPFormal.verifyC_result
+#print axioms PNPFormal.verifyC_steps_le_verifyWork
+#print axioms PNPFormal.verifyC_steps_quadratic

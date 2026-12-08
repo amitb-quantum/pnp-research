@@ -17,7 +17,7 @@ Every part of the workflow is in the tree:
 ## What was found
 
 - **Verifier correctness (Lean).** `verify_iff_satisfies` proves the verifier accepts exactly the total, in-range, satisfying assignments.
-- **Operation count (Lean), with a stated gap.** `verifyWork_quadratic` proves that a hand-written cost function `verifyWork` is at most `(inputBits + 1)^2`. That cost function is defined separately from `verify`; no theorem yet ties it to the steps `verify` actually performs. It is also not a Turing-machine theorem (claim C020, unresolved). See [section H](#h-machine-checked-mathematical-results).
+- **Step count (Lean).** A step-counted copy of the verifier, `verifyC`, is proved to return exactly what `verify` returns (`verifyC_result`) and to take at most `(inputBits + 2)^2` steps (`verifyC_steps_quadratic`) in a stated sequential bit-cost model. This is not a Turing-machine theorem (claim C020, unresolved). See [section H](#h-machine-checked-mathematical-results).
 - **Pipeline sanity checks.** H002, H003 and H005 were recorded as hypotheses and failed on small formulas. In hindsight they were sanity checks rather than research hypotheses: each is refuted by a textbook example or a counting argument. They are kept because they exercise the pipeline end to end. See [section G](#g-computational-experiments).
 - **The one candidate research question was closed.** Deciding SAT in polynomial time under the promise of a logarithmic-size strong unit-propagation backdoor is already in quasipolynomial time by Szeider's published bound. No route to a polynomial algorithm or to a matching lower bound was found, so the direction was closed and Phase 4 was not started. See [section J](#j-the-final-unresolved-question).
 
@@ -235,14 +235,31 @@ theorem verifyWork_quadratic (formula : CNF) (assign : List Bool) :
     verifyWork formula assign ≤ (inputBits formula assign + 1) ^ 2 := by
 ```
 
-**What this theorem does and does not establish.** It is a machine-checked inequality between two functions defined in `Cost.lean`: `verifyWork` and `inputBits`. Two gaps separate it from a running-time theorem for the verifier.
+`verifyWork` is a hand-written count, defined separately from `verify`, so this inequality alone does not bound the work `verify` does. `Steps.lean` closes that gap.
 
-1. **`verifyWork` is not derived from `verify`.** `Cost.lean` never refers to `verify`. `verifyWork` is a separate, hand-written count of the work the verifier is intended to do. No theorem shows that it matches, or bounds, the steps `verify` and `lookup` actually take. Closing this gap would mean instrumenting `verify` so that it returns its own step count, or a simulation proof that relates the two, and then proving the bound for that count. Until then, the bound depends on `verifyWork` being a faithful model, which is checked only by reading the two definitions side by side.
-2. **It is not a Turing-machine theorem.** See C020 below.
+Each function in `Steps.lean` with a `C` suffix copies one function of `Verifier.lean` with the same recursion, the same short-circuiting `&&` and `any`, and the same early exit, and returns the original result together with a step count. The charges are: one step per `lookup` call; one step per assignment cell to obtain its length; the binary lengths of both numbers for each comparison with `numVars`; one step per polarity test; and one step per clause visited in each pass. Three theorems connect this to the rest of the development:
+
+```lean
+-- formal/PNPFormal/PNPFormal/Steps.lean
+theorem verifyC_result (formula : CNF) (assign : List Bool) :
+    (verifyC formula assign).1 = verify formula assign
+
+theorem verifyC_steps_le_verifyWork (formula : CNF) (assign : List Bool) :
+    (verifyC formula assign).2 ≤ verifyWork formula assign + formula.clauses.length
+
+theorem verifyC_steps_quadratic (formula : CNF) (assign : List Bool) :
+    (verifyC formula assign).2 ≤ (inputBits formula assign + 2) ^ 2
+```
+
+The first says the counted program computes exactly `verify`. The second says the old hand-written `verifyWork` was a faithful upper bound, apart from one step per clause: the range pass and the satisfaction pass each visit every clause, while `verifyWork` charged one separator per clause. The third is the resulting quadratic bound on the verifier's own steps.
+
+What remains a matter of inspection is that each `C` function charges for the operations its original performs. That is the usual limit of step counting by instrumentation: Lean has no built-in cost semantics, so a step count is always a definition. The correspondence is now local and checkable line by line, function against function, rather than a separate model of the whole verifier.
+
+**None of this is a Turing-machine theorem.**
 
 Claim C020, a `TM2ComputableInPolyTime` theorem for this verifier, remains unresolved. Mathlib's predicate needs a Turing-machine program, a tape encoding, and a step-count proof. The documented Mathlib example of that predicate is the identity. This project did not build that program. Decision D016 records the distinction.
 
-The axiom audit reprinted during publication preparation matches [verification/axiom_audits/print_axioms.txt](verification/axiom_audits/print_axioms.txt). The Phase 1 Boolean lemmas depend on `propext`. The quantified verifier theorems and `verifyWork_quadratic` depend on `propext` and `Quot.sound`. Both are kernel axioms. A search of the Lean sources found no project axiom, no `sorry`, and no `admit`. The audit did not find `sorryAx` or `Classical.choice` in the printed dependency lists.
+The axiom audit is [verification/axiom_audits/print_axioms.txt](verification/axiom_audits/print_axioms.txt). The Phase 1 Boolean lemmas depend on `propext`. The quantified verifier theorems, `verifyWork_quadratic`, and the two step bounds depend on `propext` and `Quot.sound`; `verifyC_result` depends on `propext` only. `Steps.lean` was developed and checked with Lean 4.32.2, because the pinned 4.30.0 toolchain could not be downloaded in that session; every pre-existing axiom line reproduced unchanged under 4.32.2. A rebuild on the pinned toolchain with `scripts/verify_proofs.sh` is pending (D025). Both are kernel axioms. A search of the Lean sources found no project axiom, no `sorry`, and no `admit`. The audit did not find `sorryAx` or `Classical.choice` in the printed dependency lists.
 
 ## I. Structural tractability and SAT backdoors
 
@@ -378,13 +395,13 @@ Grok, operating through Cursor, implemented the research environment, wrote and 
 
 ChatGPT contributed research strategy, methodological guidance, mathematical discussion, prompt design, literature assessment, and interpretation of results that the principal investigator then accepted or rejected.
 
-In December 2026, Claude (Anthropic) reviewed the public tree at the principal investigator's request and revised its presentation: this README's framing, the explicit statement of the `verifyWork` gap, the sanity-check labels, and the location of the release records (decision D024). No research conclusion, experiment, result file or proof changed. That review is one more AI reading, not an independent mathematical review. Agreement between AI systems is not mathematical correctness. A Lean proof is a check of the statement that was typed. A pytest run is a check of the tests that were written. Neither one is a peer review.
+In December 2026, Claude (Anthropic) reviewed the public tree at the principal investigator's request and revised its presentation: this README's framing, the explicit statement of the `verifyWork` gap, the sanity-check labels, and the location of the release records (decision D024). No research conclusion, experiment, result file or proof changed. Claude then wrote `Steps.lean`, the step-counted verifier and its three theorems (decision D025). That review is one more AI reading, not an independent mathematical review. Agreement between AI systems is not mathematical correctness. A Lean proof is a check of the statement that was typed. A pytest run is a check of the tests that were written. Neither one is a peer review.
 
 This research has not been independently peer reviewed.
 
 ## O. Limitations
 
-P versus NP is unresolved here. No novel mathematical contribution is claimed. The experiments cover small, synthetic formulas. Some papers, including the 2026 Gaspers–Szeider survey, were not obtained in full. The cost function `verifyWork` is not formally tied to the steps `verify` performs, and there is no Turing-machine complexity theorem for the verifier. There is no external mathematical peer review. The falsified hypotheses H002, H003 and H005 are pipeline sanity checks, not research findings and not lower bounds. The measured runtimes are not asymptotic evidence.
+P versus NP is unresolved here. No novel mathematical contribution is claimed. The experiments cover small, synthetic formulas. Some papers, including the 2026 Gaspers–Szeider survey, were not obtained in full. The verifier's step count is proved in an explicit instrumented cost model, not for a Turing machine; there is no Turing-machine complexity theorem for the verifier (C020). There is no external mathematical peer review. The falsified hypotheses H002, H003 and H005 are pipeline sanity checks, not research findings and not lower bounds. The measured runtimes are not asymptotic evidence.
 
 ## P. References
 
