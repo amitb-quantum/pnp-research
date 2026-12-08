@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0-step-count
+
+- Added `formal/PNPFormal/PNPFormal/Steps.lean`: a step-counted copy of the verifier, `verifyC`, with three theorems. `verifyC_result` proves it returns exactly `verify`. `verifyC_steps_le_verifyWork` proves its step count is at most `verifyWork + clauses.length`. `verifyC_steps_quadratic` proves it is at most `(inputBits + 2)^2`. Recorded as C031 and D025.
+- This closes the gap stated in 1.1.0 between the hand-written `verifyWork` and the verifier. C020, a Turing-machine theorem, remains unresolved.
+- Updated the README, `theory/complexity/SAT_VERIFIER_COMPLEXITY.md`, the claims ledger, the research status, the Mathlib audit, the `Cost.lean` docstrings and the axiom printout.
+- Checked with Lean 4.32.2. The pinned 4.30.0 rebuild is pending.
+
 ## 1.1.0-presentation
 
 - Reframed the README around the research workflow and the decision to stop, with P versus NP as the motivating question. Replaced the executive summary, principal findings and abstract with two short sections.

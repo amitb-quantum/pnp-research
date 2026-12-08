@@ -18,6 +18,8 @@ Phase 1: `PNPFormal.empty_clause_unsat` and `PNPFormal.contradictory_units_unsat
 
 Phase 2: `verify_iff_satisfies`, the empty-clause, empty-formula, wrong-length, and out-of-range theorems, five concrete `decide` examples, `inputBits_pos`, and `verifyWork_quadratic`. The quantified theorems and the cost theorem print as `propext` and `Quot.sound`. The `decide` examples print as `propext` only.
 
+Step-counted verifier (D025): `verifyC_result` prints as `propext` only. `verifyC_steps_le_verifyWork` and `verifyC_steps_quadratic` print as `propext` and `Quot.sound`. This printout was produced with Lean 4.32.2; every pre-existing line reproduced unchanged. A rebuild on the pinned 4.30.0 is pending.
+
 `propext` and `Quot.sound` are Lean kernel axioms. The output does not list `sorryAx`, `Classical.choice`, or a custom axiom. There is no `sorry` and no `admit` in the project sources. The current printout is `verification/axiom_audits/print_axioms.txt`.
 
 `verify_iff_satisfies` is an equivalence between the Boolean checker and a quantified satisfaction statement. `verifyWork_quadratic` bounds a separately defined operation count by `(inputBits + 1)^2`. Neither theorem mentions P or NP. Neither is a `TM2ComputableInPolyTime` result. The missing TM2 program, tape encoding, and simulation are recorded as C020.

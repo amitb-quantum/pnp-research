@@ -13,3 +13,6 @@
 'PNPFormal.unit_positive_wrong_bit_example' depends on axioms: [propext]
 'PNPFormal.verifyWork_quadratic' depends on axioms: [propext, Quot.sound]
 'PNPFormal.inputBits_pos' depends on axioms: [propext, Quot.sound]
+'PNPFormal.verifyC_result' depends on axioms: [propext]
+'PNPFormal.verifyC_steps_le_verifyWork' depends on axioms: [propext, Quot.sound]
+'PNPFormal.verifyC_steps_quadratic' depends on axioms: [propext, Quot.sound]

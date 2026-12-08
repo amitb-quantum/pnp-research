@@ -42,9 +42,10 @@ def inputBits (formula : CNF) (assign : List Bool) : Nat :=
 /-- Full-scan bit work. An implementation that returns at the first true literal
     performs at most this much work. Lookup scans the assignment from the start.
 
-    Scope: this is a hand-written model of the work `verify` is intended to do.
-    It is defined independently of `verify`, and no theorem in this project
-    proves that it matches or bounds the steps `verify` and `lookup` take. -/
+    Scope: this is a hand-written model of the work `verify` is intended to do,
+    defined independently of `verify`. `Steps.lean` connects the two:
+    `verifyC_steps_le_verifyWork` proves that a step-counted copy of `verify`
+    takes at most `verifyWork + clauses.length` steps. -/
 def verifyWork (formula : CNF) (assign : List Bool) : Nat :=
   assign.length + binDigits formula.numVars +
     workClauses assign.length (binDigits formula.numVars) formula.clauses
@@ -112,9 +113,8 @@ theorem inputBits_pos (formula : CNF) (assign : List Bool) :
     `inputBits` counts a binary encoding of the indices, one bit per assignment cell,
     clause separators, and the variable-count header. `verifyWork` charges a full
     scan of the assignment at every literal. The inequality is about those two
-    functions. It is not a `TM2ComputableInPolyTime` theorem, and because
-    `verifyWork` is not derived from `verify`, it is not by itself a running-time
-    theorem for `verify`. -/
+    functions. It is not a `TM2ComputableInPolyTime` theorem. The bound for the
+    steps of `verify` itself is `verifyC_steps_quadratic` in `Steps.lean`. -/
 theorem verifyWork_quadratic (formula : CNF) (assign : List Bool) :
     verifyWork formula assign ≤ (inputBits formula assign + 1) ^ 2 := by
   let A := assign.length
