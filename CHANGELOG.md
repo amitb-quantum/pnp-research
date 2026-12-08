@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1-plain-language
+
+- Added a plain-language summary at the top of the README: what P versus NP asks, why it matters and why it is hard, what this project did, and what it achieved. No research content changed.
+
 ## 1.2.0-step-count
 
 - Added `formal/PNPFormal/PNPFormal/Steps.lean`: a step-counted copy of the verifier, `verifyC`, with three theorems. `verifyC_result` proves it returns exactly `verify`. `verifyC_steps_le_verifyWork` proves its step count is at most `verifyWork + clauses.length`. `verifyC_steps_quadratic` proves it is at most `(inputBits + 2)^2`. Recorded as C031 and D025.
