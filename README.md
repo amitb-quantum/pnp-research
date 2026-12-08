@@ -2,6 +2,37 @@
 
 **Status: dormant.** The campaign ended with a documented NO-GO decision. P versus NP is not resolved here, and no new mathematical result is claimed.
 
+## In plain language
+
+**The question.** Some problems are easy to check but seem hard to solve. A filled-in Sudoku is easy to check: scan each row, column and box. Filling in a blank one is much harder. P versus NP asks whether that gap is real. NP is the set of problems whose answers can be checked quickly. P is the set of problems that can be solved quickly. If P equals NP, every problem whose answer is quick to check is also quick to solve. If not, some problems are hard to solve no matter how clever the method, even though their answers are easy to verify.
+
+"Quickly" has a precise meaning. The work may grow with the size of the problem n, but only at a manageable rate, like n² or n³, rather than exploding, like 2ⁿ, where adding a single item doubles the work. On large problems that difference separates seconds from longer than the age of the universe.
+
+**Why it matters.** Many practical problems have this check-easy, solve-hard shape: scheduling, delivery routing, chip layout, and many planning and design problems in industry and science. A fast general method for them would change all of those fields. It would also threaten much of modern encryption, which depends on certain problems being hard to undo. Most researchers believe P does not equal NP, but no one has proved it either way.
+
+**Why it is so hard.** The question was posed precisely in 1971 and has resisted more than fifty years of effort. It is one of the seven Millennium Prize Problems, with a US$1 million prize from the Clay Mathematics Institute. Proving that P does not equal NP means showing that no method, including every method nobody has thought of yet, can solve these problems quickly. Researchers have also proved that several of their most powerful proof techniques cannot settle the question on their own. These results are known as barriers.
+
+**What this project did.** It treated the question as a research campaign run with AI assistants (Grok through Cursor, and ChatGPT), under strict rules:
+
+- write down each idea, and how it could be shown wrong, before testing it;
+- check every answer with a separate, independent checker;
+- prove key facts in Lean, a program in which a computer checks every step of a mathematical proof;
+- compare each idea with published research before pursuing it;
+- record every decision, including the dead ends.
+
+The work centred on SAT, the problem of deciding whether a logical formula can be made true. SAT was the first problem shown to be as hard as anything in NP: a fast method for SAT would give a fast method for every NP problem. The project explored *backdoors*, small sets of key variables that, once fixed, make the rest of a formula easy.
+
+**What it achieved.** It did not solve P versus NP, and it found no new mathematical result about it. It produced:
+
+- a computer-checked proof that its solution checker is correct and needs at most a quadratic number of steps, in a stated way of counting steps;
+- small experiments, kept in the record including the ideas that failed;
+- a review of the backdoor research, which showed the promising directions were already covered by published results;
+- a documented decision to stop, made when no credible next step remained.
+
+**Why that is worth publishing.** AI tools can produce mathematics that sounds convincing but isn't. A project like this is useful only if it is honest about what it shows. This repository is an example of AI-assisted research with guardrails: every claim is classified, every proof is checked by a computer, failures stay in the record, and the reasons for stopping are written down so anyone can check them. That method is reusable, even though the answer to P versus NP remains unknown.
+
+The sections below give the technical detail.
+
 ## What this repository is
 
 This is a case study in running a disciplined, AI-assisted research workflow against a hard problem, and in deciding, on the evidence, to stop. P versus NP was the motivating question. The work narrowed to SAT witness verification and SAT backdoors.
@@ -37,6 +68,7 @@ A later run of the campaign writes under `results/reproductions/<run-id>/` and d
 
 ## Contents
 
+- [In plain language](#in-plain-language)
 - [What this repository is](#what-this-repository-is)
 - [What was found](#what-was-found)
 - [Quick start](#quick-start)
