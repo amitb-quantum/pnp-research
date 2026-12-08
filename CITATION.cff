@@ -1,21 +1,27 @@
 cff-version: 1.2.0
 message: >-
   If you use this research record, cite it using the metadata below.
-  This file records a dormant investigation. It is not a peer-reviewed
-  paper and it does not claim a resolution of P versus NP.
+  The research campaign closed on 2026-12-07. That closeout date is not
+  the public release date. No public release date has been assigned.
+  Original code is MIT. Original documentation and named research
+  artifacts are CC BY 4.0. See LICENSING.md. This file records a dormant
+  investigation. It is not a peer-reviewed paper and it does not claim
+  a resolution of P versus NP. No repository URL is set until the
+  GitHub account for publication is selected.
 type: dataset
 title: "PNP Research Lab: An AI-Assisted Investigation into Computational Complexity"
-version: 0.5.0
-date-released: 2026-12-07
+version: 1.0.0-research-closeout
 authors:
   - family-names: Brahmbhatt
     given-names: Amit
     affiliation: Quantum Clarity LLC
+    website: https://www.amit-brahmbhatt.dev/
 abstract: >-
   A reproducible record of an independent AI-assisted investigation into
   P versus NP, SAT witness verification, machine-checked operation counts,
   and SAT backdoors. The campaign closed with a NO-GO. P versus NP remains
   unresolved, and no novel mathematical contribution is claimed.
+  Research closeout date: 2026-12-07. Public release date: not assigned.
 keywords:
   - P versus NP
   - computational complexity

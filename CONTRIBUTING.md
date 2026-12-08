@@ -18,4 +18,4 @@ Changes that are out of scope unless the principal investigator reopens the camp
 
 Do not send secrets, credentials, or unpublished client material. The decision log is the record of scientific decisions. A pull request does not reverse D018, D019, or D020.
 
-License terms are not adopted yet. Do not contribute on the assumption that the proposed MIT and CC BY 4.0 texts already apply.
+Original code is MIT. Original documentation and named research artifacts are CC BY 4.0. See `LICENSING.md`. Do not treat third-party packages or cited papers as covered by either license.

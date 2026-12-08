@@ -2,7 +2,7 @@
 
 Hypothesis. Unit propagation together with pure-literal elimination decides every CNF, with no branching.
 
-Preregistered in `hypotheses/under_review/H002.yaml` before the run. Raw output: `results/raw/H002.json`. Code commit `ae05a2d`.
+Preregistered in `hypotheses/under_review/H002.yaml` before the run. Raw output: `results/raw/H002.json`. Code commit `6e273fd8bff5fef35ade269b04627a7fb79ea2b7`.
 
 ## Counterexamples
 

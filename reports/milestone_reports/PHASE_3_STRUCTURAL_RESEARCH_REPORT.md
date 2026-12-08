@@ -1,6 +1,6 @@
 # Phase 3 — structural tractability
 
-Date: 2026-12-07. Phase 2, commit `1d87602`, stays accepted on the terms already stated. Claim C020 is unresolved. The quadratic operation count is not a TM2 theorem. The TM2 verifier and the pigeonhole formalization stay deferred. No breakthrough claim is made. P versus NP stays open.
+Date: 2026-12-07. Phase 2, commit `f28c3a37c16ff567e65a3feccda9ffbd29ccdbe5`, stays accepted on the terms already stated. Claim C020 is unresolved. The quadratic operation count is not a TM2 theorem. The TM2 verifier and the pigeonhole formalization stay deferred. No breakthrough claim is made. P versus NP stays open.
 
 ## Decision
 

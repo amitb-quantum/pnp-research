@@ -137,7 +137,7 @@ Until those four decisions are recorded, do not push.
 
 ## Final Git status
 
-At the time this report was written, the publication files were uncommitted local changes on `master`, parent `b948e682ac9e07b27882ef70525f2955acd43e3c`. There was no remote. The publication commit is the next local commit and is not itself one of the seven research commits.
+At the time this report was written, the publication files were uncommitted local changes on `master`, parent `5d9648566f05431b038a07606a16fe6fac8b75e0`. There was no remote. The publication commit is the next local commit and is not itself one of the seven research commits.
 
 ## Proposed release commit
 

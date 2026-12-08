@@ -11,4 +11,4 @@ project_lean_pin=leanprover/lean4:v4.30.0
 global_lean_default_was_not_changed=true
 gpu_name=NVIDIA GeForce RTX 5090
 gpu_used_in_campaign=false
-publication_note=The working copy of this file no longer records a local username, hostname, filesystem device, or GPU UUID. Those fields remain in the historical blob introduced with the campaign record. History was not rewritten during publication preparation.
+publication_note=Public history removed the local username, hostname, filesystem device, and GPU UUID. CPU count, memory capacity, OS, compiler, Lean toolchains, and GPU model name remain. This file is not byte-identical to the private research record.

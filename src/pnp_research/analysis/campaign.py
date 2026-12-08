@@ -56,6 +56,42 @@ from pnp_research.solvers.z3_adapter import solve_z3
 
 ROOT = Path(__file__).resolve().parents[3]
 CAMPAIGN_STARTED = time.monotonic()
+OUTPUT_ROOT: Path | None = None
+
+
+def reproduction_directory(run_id: str | None = None) -> Path:
+    """Directory for a new run. Never the historical results tree."""
+    chosen = run_id if run_id is not None else os.environ.get("PNP_REPRODUCTION_ID", "")
+    if not chosen:
+        chosen = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    if chosen in {".", ".."} or any(separator in chosen for separator in ("/", "\\")) or chosen.strip() != chosen:
+        raise ValueError("PNP_REPRODUCTION_ID must be a single path segment")
+    destination = (ROOT / "results" / "reproductions" / chosen).resolve()
+    reproductions = (ROOT / "results" / "reproductions").resolve()
+    if destination.parent != reproductions:
+        raise ValueError("reproduction directory must stay under results/reproductions")
+    _assert_not_historical(destination)
+    return destination
+
+
+def _historical_directories() -> list[Path]:
+    return [
+        (ROOT / "results" / "raw").resolve(),
+        (ROOT / "results" / "manifests").resolve(),
+        (ROOT / "results" / "processed").resolve(),
+        (ROOT / "benchmarks" / "results").resolve(),
+        (ROOT / "benchmarks" / "instances").resolve(),
+    ]
+
+
+def _assert_not_historical(path: Path) -> None:
+    resolved = path.resolve()
+    checksums = (ROOT / "reproducibility" / "checksums.sha256").resolve()
+    if resolved == checksums:
+        raise RuntimeError(f"refusing to write historical evidence: {path}")
+    for directory in _historical_directories():
+        if resolved == directory or resolved.is_relative_to(directory):
+            raise RuntimeError(f"refusing to write historical evidence: {path}")
 
 
 def _load(path: Path) -> dict[str, Any]:
@@ -180,23 +216,30 @@ def _solve(name: str, cnf: CNF, timeout_s: float) -> SolveResult:
 
 
 def _write(experiment_id: str, prereg: Path, payload: dict[str, Any]) -> None:
+    if OUTPUT_ROOT is None:
+        raise RuntimeError("campaign output directory was not set")
     encoded = json.dumps(payload, indent=2, sort_keys=True) + "\n"
     for relative in (
-        ROOT / "results" / "raw" / f"{experiment_id}.json",
-        ROOT / "benchmarks" / "results" / f"{experiment_id}.json",
+        OUTPUT_ROOT / "raw" / f"{experiment_id}.json",
+        OUTPUT_ROOT / "benchmarks" / "results" / f"{experiment_id}.json",
     ):
+        _assert_not_historical(relative)
         relative.parent.mkdir(parents=True, exist_ok=True)
         relative.write_text(encoded, encoding="utf-8")
     digest = hashlib.sha256(encoded.encode()).hexdigest()
-    with (ROOT / "reproducibility" / "checksums.sha256").open("a", encoding="utf-8") as handle:
-        handle.write(f"{digest}  results/raw/{experiment_id}.json\n")
+    checksum_path = OUTPUT_ROOT / "checksums.sha256"
+    _assert_not_historical(checksum_path)
+    with checksum_path.open("a", encoding="utf-8") as handle:
+        handle.write(f"{digest}  raw/{experiment_id}.json\n")
     manifest = {
         "experiment_id": experiment_id,
         "preregistration_sha256": _sha256(prereg),
         "result_sha256": digest,
         "git_commit": payload["git_commit"],
+        "record_kind": "reproduction",
     }
-    manifest_path = ROOT / "results" / "manifests" / f"{experiment_id}.json"
+    manifest_path = OUTPUT_ROOT / "manifests" / f"{experiment_id}.json"
+    _assert_not_historical(manifest_path)
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
@@ -220,7 +263,10 @@ def _base(experiment_id: str, prereg: Path, limits: dict[str, Any]) -> dict[str,
 
 
 def _save_instance(experiment_id: str, instance_id: str, cnf: CNF) -> None:
-    path = ROOT / "benchmarks" / "instances" / experiment_id / f"{instance_id}.cnf"
+    if OUTPUT_ROOT is None:
+        raise RuntimeError("campaign output directory was not set")
+    path = OUTPUT_ROOT / "benchmarks" / "instances" / experiment_id / f"{instance_id}.cnf"
+    _assert_not_historical(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(to_dimacs(cnf), encoding="utf-8")
 
@@ -445,6 +491,16 @@ def run_h002(limits: dict[str, Any]) -> None:
 
 
 def main() -> None:
+    global OUTPUT_ROOT
+    OUTPUT_ROOT = reproduction_directory()
+    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
+    (OUTPUT_ROOT / "REPRODUCTION.txt").write_text(
+        "This directory is a later reproduction.\n"
+        "It does not replace the original campaign.\n"
+        "Original raw results remain in results/raw.\n"
+        "The original summary remains in results/processed/campaign_summary.json.\n",
+        encoding="utf-8",
+    )
     limits = _load(ROOT / "config" / "resource_limits.yaml")
     if int(limits["max_worker_processes"]) < 1:
         raise RuntimeError("invalid worker cap")
@@ -461,10 +517,14 @@ def main() -> None:
         "git_commit": _git_commit(),
         "completed_utc": datetime.now(timezone.utc).isoformat(),
     }
-    path = ROOT / "results" / "processed" / "campaign_summary.json"
+    if OUTPUT_ROOT is None:
+        raise RuntimeError("campaign output directory was not set")
+    path = OUTPUT_ROOT / "processed" / "campaign_summary.json"
+    _assert_not_historical(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
+    print(f"reproduction_directory={OUTPUT_ROOT}")
 
 
 if __name__ == "__main__":

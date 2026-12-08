@@ -6,7 +6,7 @@ This phase adds a machine-checked verifier and a source-level quadratic bound, a
 
 ## Audit of the initial campaign
 
-`ae05a2de49b8d786e94fc05359b233bec984c93b` and `5ec26e633262a62cdbc81b6b622c5c826de19977` are both git objects of type commit. The second is the parent-child successor of the first and was HEAD at the start of this phase. The working tree was clean before the Phase 2 files were written.
+`6e273fd8bff5fef35ade269b04627a7fb79ea2b7` and `d240618db943d46d75ec50939424c3019a10dc7f` are both git objects of type commit. The second is the parent-child successor of the first and was HEAD at the start of this phase. The working tree was clean before the Phase 2 files were written.
 
 The existing suite was run again in the `pnp-research` environment: 25 tests passed.
 

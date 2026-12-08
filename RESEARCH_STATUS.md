@@ -4,9 +4,9 @@
 
 Updated at closeout, 2026-12-07. The SAT-backdoor direction is closed. The record is `PROJECT_CLOSEOUT.md`.
 
-Code commit for the campaign: `ae05a2de49b8d786e94fc05359b233bec984c93b`.
-E001 recorded that commit. Later result files were written during the run, so their `git_commit` field ends in `-DIRTY`. The dirty flag is the appearance of those output files, not an edit to the solvers.
-Phase 2 began from `5ec26e633262a62cdbc81b6b622c5c826de19977`. Both objects are commits.
+Code commit for the campaign, in this public history: `6e273fd8bff5fef35ade269b04627a7fb79ea2b7`.
+The `git_commit` field inside `results/raw/` still stores the private commit id written at campaign time. That private id is not an object in this repository. See `PUBLIC_RELEASE_PROVENANCE.md`. Some result files append `-DIRTY` because result files appeared during the run, not because the solvers were edited.
+Phase 2 began from `d240618db943d46d75ec50939424c3019a10dc7f`. Both objects are commits.
 
 | Milestone | Status | Note |
 |---|---|---|

@@ -18,11 +18,11 @@ The repository is local. `git remote -v` prints nothing. History is the five com
 
 | Commit | Subject | Role |
 |---|---|---|
-| `ae05a2de49b8d786e94fc05359b233bec984c93b` | Establish the isolated P versus NP research workspace | Environment, solvers, preregistration, Lean pin |
-| `5ec26e633262a62cdbc81b6b622c5c826de19977` | Record the initial campaign, falsifications, and Lean axiom audit | E001–E006, H002, H003, H005 |
-| `1d87602880de28538deaa02d16d451ce2a120ecd` | Record a machine-checked SAT verifier and its source-level quadratic bound | Phase 2 |
-| `9a7b9d1b075a1ff78af7f35aced2eaa61f6895e5` | Record the backdoor literature boundary and the elementary controls | Phase 3, NO-GO on R001–R005 |
-| `690909866eb052b53234d22d967e6608770a12e2` | Record the logarithmic UP promise boundary and close that direction | Phase 3B, NO-GO accepted |
+| `6e273fd8bff5fef35ade269b04627a7fb79ea2b7` | Establish the isolated P versus NP research workspace | Environment, solvers, preregistration, Lean pin |
+| `d240618db943d46d75ec50939424c3019a10dc7f` | Record the initial campaign, falsifications, and Lean axiom audit | E001–E006, H002, H003, H005 |
+| `f28c3a37c16ff567e65a3feccda9ffbd29ccdbe5` | Record a machine-checked SAT verifier and its source-level quadratic bound | Phase 2 |
+| `093e105b1078f419886869ee94eb80054d75c73f` | Record the backdoor literature boundary and the elementary controls | Phase 3, NO-GO on R001–R005 |
+| `b5c64716e05b5a7021ca6fe72394e46fa61ac618` | Record the logarithmic UP promise boundary and close that direction | Phase 3B, NO-GO accepted |
 
 E001’s recorded `git_commit` field ends in `-DIRTY`. Those result files appeared during the run. The dirty flag is that appearance, not an edit to the solvers.
 
@@ -35,7 +35,7 @@ E001’s recorded `git_commit` field ends in `-DIRTY`. Those result files appear
 | M4 Formal development | PASS for the verifier equivalence and the source-level quadratic bound. C020 was not obtained. |
 | M5 Breakthrough assessment | Not started. No candidate proof of P = NP or P ≠ NP existed. The campaign ends on the NO-GO decisions D018 and D019. |
 | Phase 3 | CLOSED, NO-GO, accepted. |
-| Phase 3B | CLOSED, NO-GO, accepted as commit `6909098`. |
+| Phase 3B | CLOSED, NO-GO, accepted as commit `b5c64716e05b5a7021ca6fe72394e46fa61ac618`. |
 
 ## Established mathematical results
 

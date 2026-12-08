@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0-research-closeout
+
+- Prepared the public history. Machine identifiers were removed. Commit identifiers therefore differ from the private research repository.
+- Directed campaign reproduction output to `results/reproductions/<run-id>/` so `results/raw/` is left unchanged.
+- Adopted MIT for original code and CC BY 4.0 for original documentation and named research artifacts.
+
 ## 0.6.0
 
 - Prepared a public-facing README, citation file, contribution note, and third-party notice. Research status is unchanged: dormant, NO-GO.

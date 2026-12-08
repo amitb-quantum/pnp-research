@@ -6,6 +6,56 @@
 
 **P versus NP remains unresolved. This repository does not claim a novel mathematical contribution.**
 
+## Executive summary
+
+This repository is worth reading because it records a complete research campaign that stopped. The work built a reproducible SAT and Lean environment, checked a witness verifier, and then found that the structural ideas under consideration were already theorems or did not support a further program. The negative outcome is the result. An investigation that says so, and keeps the evidence, is the record.
+
+## Principal findings
+
+- P versus NP is unresolved here. No novel mathematical contribution is claimed.
+- A machine-checked verifier accepts exactly the total, in-range, satisfying assignments.
+- `verifyWork_quadratic` is a source-level operation-count bound, `verifyWork ≤ (inputBits + 1)²`. It is not a Turing-machine theorem. Claim C020 remains unresolved.
+- Restricted hypotheses H002, H003, and H005 failed on finite formulas. Those failures are not a proof that P differs from NP.
+- The logarithmic strong unit-propagation promise problem was not given a new polynomial algorithm or a hardness theorem that applies to that class. The direction was closed. Phase 4 was not started.
+
+## Quick start
+
+These commands match the scripts in this repository. They were exercised on Ubuntu 26.04 with Miniforge at `$HOME/miniforge3`. They were not certified on other operating systems.
+
+```bash
+bash scripts/bootstrap.sh
+source "$HOME/miniforge3/etc/profile.d/conda.sh"
+conda activate pnp-research
+python -m pytest
+bash scripts/verify_proofs.sh
+```
+
+A later run of the campaign writes under `results/reproductions/<run-id>/` and does not modify `results/raw/`. The original campaign measurements stay in [results/processed/campaign_summary.json](results/processed/campaign_summary.json): 0.535 seconds and 65.402 MB.
+
+## Contents
+
+- [Executive summary](#executive-summary)
+- [Principal findings](#principal-findings)
+- [Quick start](#quick-start)
+- [Abstract](#abstract)
+- [A. Research motivation](#a-research-motivation)
+- [B. Understanding P versus NP](#b-understanding-p-versus-np)
+- [C. Research architecture](#c-research-architecture)
+- [D. Technology stack](#d-technology-stack)
+- [E. Research methodology](#e-research-methodology)
+- [F. Completed research milestones](#f-completed-research-milestones)
+- [G. Computational experiments](#g-computational-experiments)
+- [H. Machine-checked mathematical results](#h-machine-checked-mathematical-results)
+- [I. Structural tractability and SAT backdoors](#i-structural-tractability-and-sat-backdoors)
+- [J. The final unresolved question](#j-the-final-unresolved-question)
+- [K. Negative results and scientific closeout](#k-negative-results-and-scientific-closeout)
+- [L. Reproducing the results](#l-reproducing-the-results)
+- [M. Repository structure](#m-repository-structure)
+- [N. Human and AI contributions](#n-human-and-ai-contributions)
+- [O. Limitations](#o-limitations)
+- [P. References](#p-references)
+- [Q. Author, citation, and contribution policy](#q-author-citation-and-contribution-policy)
+
 ## Abstract
 
 The P versus NP problem asks whether every computational decision problem whose affirmative solutions can be efficiently verified can also be efficiently solved.
@@ -129,19 +179,20 @@ Campaign completion is not the same thing as success of a mathematical hypothesi
 | Phase 3B report | [reports/milestone_reports/PHASE_3B_FINAL_FEASIBILITY_REPORT.md](reports/milestone_reports/PHASE_3B_FINAL_FEASIBILITY_REPORT.md) |
 | Closeout | [PROJECT_CLOSEOUT.md](PROJECT_CLOSEOUT.md) |
 
-The seven research and closeout commits, oldest first:
+The public commits, oldest first. These hashes are not the private research hashes:
 
 | Commit | Role |
 |---|---|
-| `ae05a2de49b8d786e94fc05359b233bec984c93b` | Workspace and campaign code |
-| `5ec26e633262a62cdbc81b6b622c5c826de19977` | Campaign results |
-| `1d87602880de28538deaa02d16d451ce2a120ecd` | Phase 2 Lean verifier |
-| `9a7b9d1b075a1ff78af7f35aced2eaa61f6895e5` | Phase 3 structural review |
-| `690909866eb052b53234d22d967e6608770a12e2` | Phase 3B feasibility |
-| `72533050aefe05460e0e8cce1e6a49959d4aae8d` | Closeout |
-| `b948e682ac9e07b27882ef70525f2955acd43e3c` | Restore the claims-ledger heading |
+| `6e273fd8bff5fef35ade269b04627a7fb79ea2b7` | Workspace and campaign code |
+| `d240618db943d46d75ec50939424c3019a10dc7f` | Campaign results |
+| `f28c3a37c16ff567e65a3feccda9ffbd29ccdbe5` | Phase 2 Lean verifier |
+| `093e105b1078f419886869ee94eb80054d75c73f` | Phase 3 structural review |
+| `b5c64716e05b5a7021ca6fe72394e46fa61ac618` | Phase 3B feasibility |
+| `f657fb1a86cf01f59abe98849e50a7bb39e2f369` | Closeout |
+| `5d9648566f05431b038a07606a16fe6fac8b75e0` | Restore the claims-ledger heading |
+| `501569708645759352429af7f82f37467b6b31e7` | Publication preparation, after identifier sanitization |
 
-A later local commit may add these publication files. It is not an eighth research result.
+These are the commit identifiers in this public history. They are not the identifiers of the private research repository. Sanitization changed the hashes. The private-to-public map is in [PUBLIC_RELEASE_PROVENANCE.md](PUBLIC_RELEASE_PROVENANCE.md). Raw JSON files under `results/raw/` still store the private `git_commit` value that was written when the campaign ran. That string is evidence, not a public commit.
 
 ## G. Computational experiments
 
@@ -264,7 +315,7 @@ The expected result is 25 passed tests. Elapsed time depends on the machine. The
 
 `make test` is the same pytest invocation through `conda run`, provided Miniforge is at `$HOME/miniforge3`. `make lint` runs Ruff and mypy. Those linters were not re-run as part of the publication gate.
 
-Do not treat `make baseline` as a read-only check. It executes `python -m pnp_research.analysis.campaign` and writes the raw result files again. The recorded campaign is the JSON already in `results/`. On the original run that process took 0.535 seconds and about 65 MB. A later run can change timestamps and the `git_commit` field inside those files.
+`make baseline` runs `python -m pnp_research.analysis.campaign`. That command now writes a new directory `results/reproductions/<run-id>/`. It does not modify `results/raw/`, `results/manifests/`, `results/processed/campaign_summary.json`, or `reproducibility/checksums.sha256`. Set `PNP_REPRODUCTION_ID` to choose the directory name. A reproduction is a validation run. It is not a replacement for the original campaign, whose recorded time is 0.535 seconds and about 65 MB.
 
 `make verify-env` refreshes `reproducibility/system_info.txt` and imports the Python packages. The current script records the distribution name, processor count, compiler, Git, elan toolchains, and GPU model name. It does not record a username, hostname, or GPU UUID. Running it replaces the file.
 
@@ -286,7 +337,10 @@ Manifests for the recorded experiments are the JSON files in `results/manifests/
 .
 ├── CLAIMS_LEDGER.md
 ├── DECISION_LOG.md
+├── LICENSE
+├── LICENSING.md
 ├── PROJECT_CLOSEOUT.md
+├── PUBLIC_RELEASE_PROVENANCE.md
 ├── RESEARCH_CHARTER.md
 ├── RESEARCH_STATUS.md
 ├── config/
@@ -374,14 +428,14 @@ Not opened, and not used as evidence: Haken's pigeonhole resolution lower bound,
 Amit Brahmbhatt  
 Quantum Clarity LLC
 
-Professional website, included subject to the principal investigator's confirmation that the link should be public: [https://www.amit-brahmbhatt.dev/](https://www.amit-brahmbhatt.dev/).
+Professional website: [https://www.amit-brahmbhatt.dev/](https://www.amit-brahmbhatt.dev/).
 
-To cite the research record, use [CITATION.cff](CITATION.cff). The `date-released` field is the closeout date of the campaign, 2026-12-07, not a GitHub release date. There is no DOI, no ORCID in this file, and no claim of peer review or of a journal venue. If a public repository URL is added later, it should be written into `CITATION.cff` at that time. This file does not invent one.
+To cite the research record, use [CITATION.cff](CITATION.cff). The research closeout date is 2026-12-07. The public release date is not assigned until a remote repository is published. There is no DOI, no ORCID in this file, and no claim of peer review or of a journal venue. The citation file does not name a GitHub URL, because two authenticated accounts exist and this record does not choose between them.
 
 Corrections, reproducibility reports, mathematical criticism, and identification of overlooked prior art are welcome as issues or as mail to the author once a public contact channel is chosen. The useful corrections are factual: a missed theorem, a broken reproduction step, an over-wide claim.
 
 The project is dormant. Publishing the record does not commit the author to further development, to Phase 4, or to answering the closed promise problem again.
 
-Licenses are proposed and not yet applied. The proposal is MIT for original source code and Creative Commons Attribution 4.0 for original research documentation. The texts offered for approval are [publication/PROPOSED_LICENSE_MIT.txt](publication/PROPOSED_LICENSE_MIT.txt) and [publication/PROPOSED_LICENSE_CC-BY-4.0.txt](publication/PROPOSED_LICENSE_CC-BY-4.0.txt). Third-party software, Mathlib, and quoted or paraphrased research papers keep their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Until the principal investigator adopts the proposal, do not treat the sources as already released under those terms.
+Original Python and Lean source code is under the MIT License. Original research documentation and the original research artifacts named in [LICENSING.md](LICENSING.md) are under Creative Commons Attribution 4.0 International. Third-party software, Mathlib, and cited papers keep their own licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Contribution rules for the dormant project are in [CONTRIBUTING.md](CONTRIBUTING.md).

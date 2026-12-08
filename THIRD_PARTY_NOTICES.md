@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repository does not relicense third-party material. The MIT and CC BY 4.0 texts under `publication/` are proposals for original work only, and they are not in force until the principal investigator adopts them.
+This repository does not relicense third-party material. Original code is MIT. Original documentation and the artifacts named in `LICENSING.md` are CC BY 4.0. The files under `publication/` point at those adopted texts.
 
 ## Original work
 
@@ -26,7 +26,7 @@ Roles, not a claim about every upstream license text:
 - Pytest, Hypothesis, Ruff, and mypy are development tools.
 - PyEDA was not installed. The failed build is noted in `optional-pip.txt`.
 
-Confirm the license file inside the exact version you install before redistributing a combined work. The environment exports include public conda-forge package URLs and, in `pip-freeze.txt` and `environment-resolved.yml`, local install paths from the original machine. Those paths are machine notes, not a grant of rights in the packages.
+Confirm the license file inside the exact version you install before redistributing a combined work. `reproducibility/PORTABLE_ENVIRONMENT.md` explains which path strings were rewritten. Those files record versions. They do not grant rights in the packages.
 
 ## Papers and textbooks
 
