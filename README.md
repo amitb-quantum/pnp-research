@@ -8,7 +8,17 @@
 
 ## Executive summary
 
-This repository is worth reading because it records a complete research campaign that stopped. The work built a reproducible SAT and Lean environment, checked a witness verifier, and then found that the structural ideas under consideration were already theorems or did not support a further program. The negative outcome is the result. An investigation that says so, and keeps the evidence, is the record.
+This repository documents an independent, AI-assisted investigation into one of the most fundamental questions in computer science: the relationship between efficient verification and efficient solution discovery.
+
+The project established a reproducible computational research environment, implemented Boolean satisfiability algorithms and independent witness verification, and developed machine-checked mathematical results using Lean 4 and Mathlib.
+
+Subsequent investigations examined SAT backdoors, structural tractability, parameterized complexity, and the computational cost of discovering mathematical structures that can make otherwise difficult problems easier to solve.
+
+The research campaign concluded with an evidence-based NO-GO decision. Several proposed directions were already addressed by established mathematical research, while the remaining question did not provide a sufficiently credible pathway toward an original contribution.
+
+Rather than presenting an unsupported breakthrough, this repository preserves the complete eligible research record: implementations, formal proofs, experimental evidence, literature assessments, falsified hypotheses, unresolved questions, and the reasoning behind the decision to stop.
+
+P versus NP remains unresolved. The contribution of this repository is transparency, reproducibility, and a documented case study in responsible AI-assisted mathematical research.
 
 ## Principal findings
 

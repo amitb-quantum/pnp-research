@@ -2,6 +2,7 @@
 
 ## 1.0.0-research-closeout
 
+- Replaced the README executive summary with the reviewed public wording.
 - Corrected present-tense statements that a logarithmic strong unit-propagation backdoor plus a polynomial-time finder implies P = NP. That implication needs an NP-hard family. A restricted promise class alone does not establish it. Hemaspaandra and Narváez, Theorems 3.5 and 3.6 in the inspected arXiv HTML, were not renumbered and no new theorem was added.
 - Stated the preregistered H002 hypothesis and its falsification rule, and named the recorded H003 numbers as primal graph treewidths. Described `inputBits` as the implemented binary encoding of each literal index. Qualified the enumeration off the promise: a missing small strong unit-propagation backdoor does not by itself force rejection.
 - Recorded, as an elementary consequence of the existing promise-certificate definitions, that a polynomial-time promise-preserving many-one reduction from unrestricted SAT into the promise problem would yield NP = coNP as well as the already recorded quasipolynomial consequence. No such reduction is claimed.
